@@ -125,7 +125,8 @@ export default {
     "usageOf": "{used} из {limit}"
   },
   "onboarding": {
-    "restartTour": "Перезапустить обучающий тур",
+    "progressText": "{current} из {total}",
+    "restartTour": "Повторить знакомство с интерфейсом",
     "dontShowAgain": "Больше не показывать",
     "dontShowAgainTitle": "Навсегда закрыть руководство по началу работы",
     "confirmDontShow": "Вы уверены, что больше не хотите видеть руководство по началу работы?\n\nВы можете перезапустить его в любое время из меню пользователя в правом верхнем углу.",
@@ -161,7 +162,7 @@ export default {
         "nextBtn": "Далее"
       },
       "groupMultiplier": {
-        "title": "💰 3. Коэффициент биллинга",
+        "title": "💰 3. Коэффициент тарификации",
         "description": "<div style=\"line-height: 1.7;\"><p style=\"margin-bottom: 12px;\">Задайте коэффициент биллинга, чтобы управлять списаниями с пользователей.</p><div style=\"padding: 8px 12px; background: #fef3c7; border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 13px; margin-bottom: 12px;\"><b>⚙️ Правила биллинга:</b><ul style=\"margin: 8px 0 0 16px;\"><li><b>1.0</b> — исходная цена (себестоимость)</li><li><b>1.5</b> — пользователь расходует $1, списывается $1.5</li><li><b>2.0</b> — пользователь расходует $1, списывается $2</li><li><b>0.8</b> — режим субсидии (убыточный)</li></ul></div><p style=\"font-size: 13px; color: #6b7280;\">Для тестовой группы рекомендуем установить 1.0</p></div>",
         "nextBtn": "Далее"
       },
@@ -575,8 +576,8 @@ export default {
       "supportedTypes": "Поддерживаемые способы оплаты",
       "supportedTypesHint": "Выберите способы оплаты, которые поддерживает этот провайдер",
       "rateMultiplier": "Множитель курса",
-      "dashboardTitle": "Панель платежей",
-      "dashboardDesc": "Аналитика и статистика заказов на пополнение",
+      "dashboardTitle": "Статистика платежей",
+      "dashboardDesc": "Статистика пополнений и заказов",
       "daySuffix": "д",
       "paymentConfigTitle": "Конфигурация платежей",
       "paymentConfigDesc": "Настройка платёжных провайдеров и параметров",

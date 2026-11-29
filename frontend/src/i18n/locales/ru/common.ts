@@ -159,7 +159,7 @@ export default {
     }
   },
   "nav": {
-    "dashboard": "Панель управления",
+    "dashboard": "Обзор",
     "announcements": "Объявления",
     "apiKeys": "API-ключи",
     "batchImage": "Пакетные изображения",
@@ -198,7 +198,7 @@ export default {
     "docs": "Документация",
     "myOrders": "Мои заказы",
     "orderManagement": "Заказы",
-    "paymentDashboard": "Панель платежей",
+    "paymentDashboard": "Статистика платежей",
     "paymentConfig": "Настройки платежей",
     "paymentPlans": "Тарифы",
     "channelManagement": "Каналы",
@@ -241,7 +241,7 @@ export default {
     "passwordMinLength": "Пароль должен содержать не менее 6 символов",
     "loginFailed": "Не удалось войти. Проверьте учётные данные и попробуйте ещё раз.",
     "errors": {
-      "USER_NOT_ACTIVE": "Аккаунт отключён.",
+      "USER_NOT_ACTIVE": "Пользователь отключён.",
       "EMAIL_BLOCKED": "Этот адрес эл. почты не разрешён. Используйте другой."
     },
     "registrationFailed": "Не удалось зарегистрироваться. Попробуйте ещё раз.",
@@ -356,6 +356,7 @@ export default {
       "completeRegistrationFailed": "Не удалось зарегистрироваться. Проверьте код приглашения и попробуйте ещё раз."
     },
     "oauthFlow": {
+      "wechatNativeAppOnly": "На этом сайте вход через WeChat доступен только в мобильном приложении. Откройте приложение и войдите через WeChat SDK.",
       "profileDetailsTitle": "Использовать данные профиля {providerName}",
       "profileDetailsDescription": "Выберите, применять ли никнейм или аватар из {providerName} к этому аккаунту.",
       "useDisplayName": "Использовать отображаемое имя",
@@ -381,8 +382,8 @@ export default {
       "totpHint": "Введите 6-значный код подтверждения для {account}, чтобы завершить привязку этого входа через {providerName}.",
       "verifyAndContinue": "Подтвердить и продолжить",
       "wechatAvailabilityUnknown": "Не удалось подтвердить доступность входа через WeChat. Обновите страницу и повторите попытку.",
-      "wechatSystemBrowserOnly": "Этот процесс входа через WeChat доступен только в системном браузере.",
-      "wechatBrowserOnly": "Этот процесс входа через WeChat доступен только внутри браузера WeChat.",
+      "wechatSystemBrowserOnly": "Для входа через WeChat откройте страницу в браузере устройства.",
+      "wechatBrowserOnly": "Войти через WeChat можно только во встроенном браузере WeChat.",
       "wechatNotConfigured": "Вход через WeChat ещё не настроен."
     },
     "linuxdoCallbackPageTitle": "Обратный вызов входа LinuxDo",
