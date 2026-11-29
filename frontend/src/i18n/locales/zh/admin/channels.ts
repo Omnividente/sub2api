@@ -116,6 +116,9 @@ export default {
         video: '视频（按秒）'
       },
       form: {
+        ultrafastMultiplier: "Ultra Fast 倍率",
+        exposeResponseModel: "向用户显示实际模型",
+        exposeResponseModelHint: "开启后，用户可在使用记录中看到请求模型与实际响应模型（不包含中间映射链）。",
         name: '名称',
         namePlaceholder: '输入渠道名称',
         description: '描述',
@@ -522,6 +525,7 @@ export default {
         error: '异常',
       },
       action: {
+        imageSafety: "生图安全拒绝",
         block: '拦截',
         keywordBlock: '关键词拦截',
         cyberPolicy: '网络安全策略',

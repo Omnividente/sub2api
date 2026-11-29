@@ -336,6 +336,7 @@ export default {
 
   // Usage
   usage: {
+    responseModel: "实际响应模型",
     title: '使用记录',
     description: '查看和分析您的 API 使用历史',
     costDetails: '费用明细',
@@ -683,6 +684,7 @@ export default {
       longContextDisabledNote: '该分组未启用长上下文阶梯计费，超阈值请求仍按基础档计费，官方阶梯仅供参考'
     },
     table: {
+      copyModelId: "复制模型 ID {model}",
       model: '模型',
       input: '输入',
       output: '输出',
