@@ -1293,7 +1293,7 @@
 
         <template v-else>
           <div>
-            <label class="input-label">Service Account JSON</label>
+            <label class="input-label">{{ t('admin.accounts.vertexSaJsonLabel') }}</label>
             <input
               ref="vertexServiceAccountFileInput"
               type="file"
