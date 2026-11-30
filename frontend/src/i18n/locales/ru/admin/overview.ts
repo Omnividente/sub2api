@@ -1255,8 +1255,6 @@ export default {
       "enableAnyway": "Включить всё равно"
     },
     "openaiFast": {
-      "forceUltrafast": "Принудительный Ultra Fast (ultrafast)",
-      "ultrafastHint": "Включает Ultra Fast (service_tier=ultrafast) для поддерживаемых моделей. В Pro 200 он доступен для GPT-6.2 Sol, в Pro 500 — для Sol и Astra. Для других подписок доступность определяет аккаунт. Если Ultra Fast недоступен, принудительный Fast имеет приоритет над тарифом из запроса клиента. Для GPT-6.2 Sol и Astra действует тариф 3× Standard до 28 февраля 2027 г. включительно (по тихоокеанскому времени), затем 6×. Для GPT-6 Astra и GPT-6.1 Sol действует 6×. Режим Free Fast не распространяется на Ultra Fast.",
       "title": "Режим OpenAI Fast",
       "force": "Принудительно Fast (priority)",
       "hint": "Принудительно задаёт service_tier=priority для запросов OpenAI в этой группе. Глобальная политика Fast/Flex всё ещё может фильтровать или блокировать это. Новые запросы обновляются сразу после сохранения; существующие сессии WebSocket должны переподключиться.",

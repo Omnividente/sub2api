@@ -42,9 +42,6 @@ export default {
 
     // Proxies
     proxies: {
-      selectorAccountCount: "{count} account | {count} accounts",
-      selectorAccountCountTitle: "Accounts currently using this proxy",
-      lastCheckedAt: "Checked {time}",
       title: 'Proxy Management',
       description: 'Manage proxy servers for accounts',
       createProxy: 'Create Proxy',
@@ -513,7 +510,6 @@ export default {
 
     // Usage Records
     usage: {
-      username: "Username",
       title: 'Usage Records',
       description: 'View and manage all user usage records',
       userFilter: 'User',

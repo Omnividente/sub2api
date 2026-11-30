@@ -344,7 +344,6 @@ export default {
       xhigh: "XHigh",
       max: "Max"
     },
-    responseModel: "Actual response model",
     title: 'Usage Records',
     description: 'View and analyze your API usage history',
     costDetails: 'Cost Breakdown',
@@ -692,7 +691,6 @@ export default {
       longContextDisabledNote: 'Long-context tier pricing is disabled for this group: requests above the threshold are billed at the base tier; official tiers are for reference only'
     },
     table: {
-      copyModelId: "Copy model ID {model}",
       model: 'Model',
       input: 'Input',
       output: 'Output',

@@ -20,6 +20,8 @@
       <button
         type="button"
         class="rounded-lg p-2 text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+        :aria-label="t('admin.accounts.headerOverride.removeRow')"
+        :title="t('admin.accounts.headerOverride.removeRow')"
         @click="removeRow(index)"
       >
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

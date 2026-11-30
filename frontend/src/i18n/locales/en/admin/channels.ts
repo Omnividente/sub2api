@@ -116,9 +116,6 @@ export default {
         video: 'Video (Per Second)'
       },
       form: {
-        ultrafastMultiplier: "Ultrafast Multiplier",
-        exposeResponseModel: "Show Actual Model to Users",
-        exposeResponseModelHint: "When enabled, users can see both the requested model and the actual response model in their usage records (the intermediate mapping chain stays hidden).",
         name: 'Name',
         namePlaceholder: 'Enter channel name',
         description: 'Description',
@@ -525,7 +522,6 @@ export default {
         error: 'Error',
       },
       action: {
-        imageSafety: "Image safety rejection",
         block: 'Blocked',
         keywordBlock: 'Keyword Blocked',
         cyberPolicy: 'Cyber policy',
