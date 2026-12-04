@@ -9,7 +9,7 @@
 - Исходная база: [`530c5e3a`](https://github.com/Omnividente/sub2api/commit/530c5e3a4f9c73ca2b0881191d0ef8e0d82c5484); файл `backend/cmd/server/VERSION` содержит `0.2.21`.
 - Исходный русский каталог alt3rmann: [`1c31175f`](https://github.com/Omnividente/sub2api/commit/1c31175fadcda1355fb0a9d1f2a81074b99edb46).
 - Доработки Omnividente: семь коммитов до [`8bc47c31`](https://github.com/Omnividente/sub2api/commit/8bc47c319d127be2730f6702f240657d9f82e045).
-- Ветка `russian` добавляет к этому коду документацию и конфигурацию сборки. Точный установленный снимок показывает `git rev-parse HEAD`.
+- Ветка `russian` добавляет к этому коду документацию, конфигурацию сборки и обновления зависимостей безопасности: Go `1.27.4`, DOMPurify `3.5.1`, Gorilla WebSocket `v1.5.4-0.20240701034025-d67f41855da4`. Они устраняют находки [GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859), [GO-2026-6278](https://pkg.go.dev/vuln/GO-2026-6278) и [GHSA-hrxw-jjj6-2g2j](https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j). Точный установленный снимок показывает `git rev-parse HEAD`.
 
 В описании PR упоминается отдельная интеграция с `v0.2.26`. Она не входит в эту публикацию. Название промежуточного коммита про синхронизацию сообщений с `v0.2.26` не означает обновления серверной части.
 

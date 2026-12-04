@@ -11,7 +11,7 @@ Community Russian localization of [Sub2API](https://github.com/Wei-Shaw/sub2api)
 - Locale selection during sign-in and setup; accessible control names and adjustments for longer labels on smaller screens.
 - Existing tests for catalog parity, message compilation, runtime selection and regional formatting.
 
-**Source preview based on Sub2API 0.2.21.** The localization head is [`8bc47c31`](https://github.com/Omnividente/sub2api/commit/8bc47c319d127be2730f6702f240657d9f82e045). The `russian` branch adds documentation, local Docker build configuration and CI. It is not an official upstream release or a published prebuilt image. The separate v0.2.26 integration mentioned in the review PR is not included here.
+**Source preview based on Sub2API 0.2.21.** The localization head is [`8bc47c31`](https://github.com/Omnividente/sub2api/commit/8bc47c319d127be2730f6702f240657d9f82e045). The `russian` branch adds documentation, local Docker build configuration, CI, and security dependency updates: Go 1.27.4, DOMPurify 3.5.1 and the Gorilla WebSocket fix at `v1.5.4-0.20240701034025-d67f41855da4`. It is not an official upstream release or a published prebuilt image. The separate v0.2.26 integration mentioned in the review PR is not included here.
 
 Omnividente's changes are under review in [alt3rmann/sub2api #1](https://github.com/alt3rmann/sub2api/pull/1), building on upstream locale PR [#8838](https://github.com/Wei-Shaw/sub2api/pull/8838). The `ru-localization` review branch is kept separate from publication changes.
 

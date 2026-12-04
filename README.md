@@ -57,7 +57,7 @@ docker compose -f docker-compose.local.yml -f docker-compose.ru.yml up -d --no-b
 | Доработки Omnividente | [alt3rmann/sub2api #1](https://github.com/alt3rmann/sub2api/pull/1) |
 | Предыдущая работа над русскими формами и форматированием | [Wei-Shaw/sub2api #7892](https://github.com/Wei-Shaw/sub2api/pull/7892) |
 
-Текущая публикация основана на коммите локализации [`8bc47c31`](https://github.com/Omnividente/sub2api/commit/8bc47c319d127be2730f6702f240657d9f82e045). Ветка `russian` добавляет к нему страницу проекта, способ сборки и проверку CI. Ветка `ru-localization` остаётся источником открытого PR; `main` хранит исходный снимок проекта.
+Текущая публикация основана на коммите локализации [`8bc47c31`](https://github.com/Omnividente/sub2api/commit/8bc47c319d127be2730f6702f240657d9f82e045). Ветка `russian` добавляет к нему страницу проекта, способ сборки, проверку CI и обновления зависимостей безопасности (Go 1.27.4, DOMPurify 3.5.1, исправление Gorilla WebSocket). Ветка `ru-localization` остаётся источником открытого PR; `main` хранит исходный снимок проекта.
 
 ## Что остаётся на исходном языке
 
