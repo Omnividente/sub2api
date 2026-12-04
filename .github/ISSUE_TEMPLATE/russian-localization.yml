@@ -1,0 +1,35 @@
+name: Ошибка перевода / Russian localization
+description: Report wording, formatting, language selection or layout problems in the Russian interface.
+title: "[RU] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за обратную связь! Здесь обсуждаем русскую локализацию.
+        Please hide API keys, tokens and personal data in screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: Версия или коммит / Version or commit
+      description: Вывод git rev-parse HEAD или версия установленной сборки.
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Экран и элемент / Screen and control
+      placeholder: "Например: Настройки → Уведомления"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что не так / Problem
+      description: Текущий текст, ожидаемый вариант, шаги воспроизведения. Screenshots are welcome after hiding private data.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Браузер и размер экрана / Browser and viewport
+      placeholder: "Например: Firefox, 390 × 844"

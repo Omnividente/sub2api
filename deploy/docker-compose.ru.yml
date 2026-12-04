@@ -1,0 +1,33 @@
+# Build the Russian localization from this checkout.
+# Use with docker-compose.local.yml, keeping the existing data directories:
+#   docker compose -f docker-compose.local.yml -f docker-compose.ru.yml build sub2api
+#   docker compose -f docker-compose.local.yml -f docker-compose.ru.yml up -d --no-build
+# Always include both files when managing this deployment. The base file alone
+# selects the upstream image, which does not include this localization.
+
+name: sub2api-ru
+
+services:
+  sub2api:
+    container_name: sub2api-ru
+    image: sub2api-ru:local
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        VERSION: 0.2.21-ru
+        COMMIT: ${SUB2API_RU_COMMIT:-local}
+        BUILD_TYPE: source
+      labels:
+        maintainer: Omnividente
+        description: Russian localization of Sub2API, based on the upstream project and alt3rmann's original locale.
+        org.opencontainers.image.title: Sub2API Russian localization
+        org.opencontainers.image.source: https://github.com/Omnividente/sub2api
+        org.opencontainers.image.revision: ${SUB2API_RU_COMMIT:-local}
+
+  postgres:
+    container_name: sub2api-ru-postgres
+
+  redis:
+    container_name: sub2api-ru-redis
