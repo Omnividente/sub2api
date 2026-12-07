@@ -2,14 +2,14 @@
 
 [Главная](README.md) · [English](README_EN.md) · [Релизы](https://github.com/Omnividente/sub2api/releases)
 
-Выпуск `ru-v0.2.28-r1` содержит Sub2API `0.2.28` с ревизией русификации `r1`. Пакет собран для Linux x86-64 (`uname -m` выводит `x86_64`). Версию и коммит исполняемого файла показывает `./sub2api -version`. Версии инструментов и коммиты исходников указаны в `build-info.json`.
+Выпуск `ru-v0.2.28-r2` содержит Sub2API `0.2.28` с ревизией русификации `r2`. Пакет собран для Linux x86-64 (`uname -m` выводит `x86_64`). Версию и коммит исполняемого файла показывает `./sub2api -version`. Версии инструментов и коммиты исходников указаны в `build-info.json`.
 
 ## Скачать и проверить
 
 Выполните команды в пустом каталоге. При несовпадении контрольной суммы остановитесь.
 
 ```bash
-tag=ru-v0.2.28-r1
+tag=ru-v0.2.28-r2
 base="https://github.com/Omnividente/sub2api/releases/download/$tag"
 archive="sub2api-$tag-linux-amd64.tar.gz"
 for file in "$archive" SHA256SUMS build-info.json; do
