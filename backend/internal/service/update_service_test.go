@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	infraerrors "github.com/Wei-Shaw/sub2api/internal/pkg/errors"
+
 	"github.com/stretchr/testify/require"
 )
 
@@ -184,4 +186,48 @@ func TestUpdateServiceRollbackToVersionAcceptsVPrefix(t *testing.T) {
 	require.Error(t, err)
 	require.NotErrorIs(t, err, ErrRollbackVersionNotAllowed)
 	require.Contains(t, err.Error(), "no compatible release found")
+}
+
+func TestUpdateServiceRUReportsInstalledVersionWithoutExternalLookup(t *testing.T) {
+	ctx := context.Background()
+	const version = "0.2.28"
+	svc := NewUpdateService(nil, nil, version, "ru")
+
+	for _, force := range []bool{false, true} {
+		info, err := svc.CheckUpdate(ctx, force)
+		require.NoError(t, err)
+		require.Equal(t, version, info.CurrentVersion)
+		require.Equal(t, version, info.LatestVersion)
+		require.False(t, info.HasUpdate)
+		require.False(t, info.Cached)
+		require.Nil(t, info.ReleaseInfo)
+		require.Equal(t, "source", info.BuildType)
+		require.Contains(t, info.Warning, "Omnividente/sub2api")
+	}
+
+	versions, err := svc.ListRollbackVersions(ctx)
+	require.NoError(t, err)
+	require.NotNil(t, versions) // The HTTP response should contain [] rather than null.
+	require.Empty(t, versions)
+}
+
+func TestUpdateServiceRURejectsInPlaceUpdatesAndRollbacks(t *testing.T) {
+	ctx := context.Background()
+	svc := NewUpdateService(nil, nil, "0.2.28", "ru")
+	operations := []struct {
+		name string
+		run  func() error
+	}{
+		{"update", func() error { return svc.PerformUpdate(ctx) }},
+		{"local rollback", svc.Rollback},
+		{"release rollback", func() error { return svc.RollbackToVersion(ctx, "v0.2.27") }},
+	}
+	for _, op := range operations {
+		t.Run(op.name, func(t *testing.T) {
+			err := op.run()
+			require.True(t, infraerrors.IsForbidden(err), "expected a forbidden error, got %v", err)
+			require.Equal(t, "SELF_UPDATE_DISABLED", infraerrors.Reason(err))
+			require.Contains(t, infraerrors.Message(err), "Omnividente/sub2api")
+		})
+	}
 }
