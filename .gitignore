@@ -154,6 +154,8 @@ docs/screenshots/*
 !docs/screenshots/mobile-account-actions-menu.png
 !docs/screenshots/codex-referral-dialog.png
 !docs/screenshots/codex-referral-success.png
+!docs/screenshots/ru-admin-settings.png
+!docs/screenshots/ru-setup-mobile.png
 .serena/
 .codex/
 frontend/coverage/
