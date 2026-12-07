@@ -1,0 +1,78 @@
+name: RU release assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: 'Полный SHA выбранного коммита ru-stable'
+        required: true
+        type: string
+      upstream_sha:
+        description: 'Полный SHA официального коммита (тег vX.Y.Z)'
+        required: true
+        type: string
+      ru_tag:
+        description: 'Тег выпуска RU (ru-vX.Y.Z-rN)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ru-release-${{ github.repository }}-${{ inputs.ru_tag }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Omnividente/sub2api' && github.ref == 'refs/heads/ru-stable'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm exact dispatch SHA
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          if [[ ! $SOURCE_SHA =~ ^[0-9a-f]{40}$ || $SOURCE_SHA != "$GITHUB_SHA" ]]; then
+            echo 'SHA выбранного коммита должен совпадать с SHA запуска ru-stable.' >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: '9.15.9'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.17.0'
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: backend/go.sum
+      - name: Build and verify Linux amd64 package
+        env:
+          UPSTREAM_SHA: ${{ inputs.upstream_sha }}
+          RU_TAG: ${{ inputs.ru_tag }}
+          RU_RELEASE_ROOT: ${{ runner.temp }}/sub2api-ru
+        run: |
+          if [[ ! $RU_TAG =~ ^ru-v([0-9]+\.[0-9]+\.[0-9]+)-r[0-9]+$ ]]; then
+            echo 'Ожидается тег ru-vX.Y.Z-rN.' >&2
+            exit 1
+          fi
+          tag_ref=refs/tags/v${BASH_REMATCH[1]}
+          git fetch --no-tags https://github.com/Wei-Shaw/sub2api.git "$tag_ref:$tag_ref"
+          bash tools/build-ru-release.sh "$UPSTREAM_SHA" "$RU_TAG"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sub2api-${{ inputs.ru_tag }}-linux-amd64
+          path: |
+            ${{ runner.temp }}/sub2api-ru/sub2api-ru-releases/${{ inputs.ru_tag }}/sub2api-${{ inputs.ru_tag }}-linux-amd64.tar.gz
+            ${{ runner.temp }}/sub2api-ru/sub2api-ru-releases/${{ inputs.ru_tag }}/SHA256SUMS
+            ${{ runner.temp }}/sub2api-ru/sub2api-ru-releases/${{ inputs.ru_tag }}/build-info.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
