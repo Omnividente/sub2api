@@ -158,6 +158,8 @@ export default {
       },
       noProxiesYet: 'No proxies yet',
       createFirstProxy: 'Create your first proxy to route traffic through it.',
+      noMatchingProxies: 'No matching proxies',
+      changeFilters: 'Change your search or filters.',
       // Batch import
       standardAdd: 'Standard Add',
       batchAdd: 'Quick Add',

@@ -165,7 +165,7 @@
                 </button>
               </div>
             </div>
-            <button v-if="activeTab !== 'errors'" type="button" @click="exportToCSV" :disabled="exporting" class="btn btn-primary">
+            <button v-if="activeTab !== 'errors'" type="button" @click="exportToCSV" :disabled="exporting || loading || logsLoadFailed" class="btn btn-primary">
               {{ exporting ? t('usage.exporting') : t('usage.exportCsv') }}
             </button>
           </div>
@@ -182,7 +182,9 @@
       </div>
 
       <template v-if="activeTab === 'usage'">
+        <p v-if="logsLoadFailed" role="alert" class="card p-6 text-center">{{ t('usage.failedToLoad') }}</p>
         <UsageTable
+          v-else
           :data="usageLogs"
           :loading="loading"
           :columns="visibleColumns"
@@ -196,7 +198,7 @@
         />
 
         <Pagination
-          v-if="pagination.total > 0"
+          v-if="!logsLoadFailed && pagination.total > 0"
           :page="pagination.page"
           :total="pagination.total"
           :page-size="pagination.page_size"
@@ -205,6 +207,7 @@
         />
       </template>
 
+      <p v-else-if="errorsLoadFailed" role="alert" class="card p-6 text-center">{{ t('usage.errors.failedToLoad') }}</p>
       <UserErrorRequestsTable
         v-else-if="errorViewEnabled"
         :rows="errorRows"
@@ -242,7 +245,7 @@ import TokenUsageTrend from '@/components/charts/TokenUsageTrend.vue'
 import Icon from '@/components/icons/Icon.vue'
 import UserErrorRequestsTable from '@/components/user/UserErrorRequestsTable.vue'
 import { getPersistedPageSize } from '@/composables/usePersistedPageSize'
-import { formatReasoningEffort } from '@/utils/format'
+import { formatDateLocalInput, formatReasoningEffort } from '@/utils/format'
 import { getBillingModeLabel, getDisplayBillingMode as resolveDisplayBillingMode } from '@/utils/billingMode'
 import { resolveUsageRequestType, requestTypeToLegacyStream } from '@/utils/usageRequestType'
 import type {
@@ -276,6 +279,8 @@ const upstreamEndpointStats = ref<EndpointStat[]>([])
 const endpointPathStats = ref<EndpointStat[]>([])
 
 const loading = ref(false)
+const logsLoadFailed = ref(false)
+const errorsLoadFailed = ref(false)
 const chartsLoading = ref(false)
 const modelStatsLoading = ref(false)
 const endpointStatsLoading = ref(false)
@@ -337,13 +342,11 @@ let statsReqSeq = 0
 let errorReqSeq = 0
 let modelStatsReqSeq = 0
 
-const formatLocalDate = (date: Date): string =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 
 const getLast24HoursRangeDates = () => {
   const end = new Date()
   const start = new Date(end.getTime() - 24 * 60 * 60 * 1000)
-  return { start: formatLocalDate(start), end: formatLocalDate(end) }
+  return { start: formatDateLocalInput(start), end: formatDateLocalInput(end) }
 }
 
 const getGranularityForRange = (start: string, end: string): 'day' | 'hour' => {
@@ -454,6 +457,7 @@ const loadLogs = async () => {
   const controller = new AbortController()
   abortController = controller
   loading.value = true
+  logsLoadFailed.value = false
   try {
     const res = await usageAPI.query(buildUsageListParams(pagination.page, pagination.page_size), {
       signal: controller.signal,
@@ -463,8 +467,8 @@ const loadLogs = async () => {
       pagination.total = res.total
     }
   } catch (error: any) {
-    if (error?.name !== 'AbortError' && error?.code !== 'ERR_CANCELED') {
-      appStore.showError(t('usage.failedToLoad'))
+    if (!controller.signal.aborted && error?.name !== 'AbortError' && error?.code !== 'ERR_CANCELED') {
+      logsLoadFailed.value = true
     }
   } finally {
     if (abortController === controller) loading.value = false
@@ -869,6 +873,7 @@ const loadFilterOptions = async () => {
 
 const resetErrorRows = () => {
   errorPage.value = 1
+  errorsLoadFailed.value = false
   if (activeTab.value === 'errors') {
     void loadErrors()
   } else {
@@ -882,6 +887,7 @@ const resetErrorRows = () => {
 const loadErrors = async () => {
   const seq = ++errorReqSeq
   errorLoading.value = true
+  errorsLoadFailed.value = false
   try {
     const resp = await usageAPI.listMyErrorRequests({
       page: errorPage.value,
@@ -903,7 +909,7 @@ const loadErrors = async () => {
     errorRows.value = []
     errorTotal.value = 0
     console.error('[UsageView] loadErrors failed:', error)
-    appStore.showError(t('usage.errors.failedToLoad'))
+    errorsLoadFailed.value = true
   } finally {
     if (seq === errorReqSeq) errorLoading.value = false
   }

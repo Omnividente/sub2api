@@ -3517,8 +3517,8 @@
         data-testid="create-openai-ws-mode"
         class="border-t border-gray-200 pt-4 dark:border-dark-600"
       >
-        <div class="flex items-center justify-between">
-          <div>
+        <div class="flex flex-wrap items-start gap-3">
+          <div class="min-w-0 flex-1 basis-64 break-words">
             <label class="input-label mb-0">{{ t('admin.accounts.openai.wsMode') }}</label>
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
               {{ t('admin.accounts.openai.wsModeDesc') }}
@@ -3527,8 +3527,8 @@
               {{ t(openAIWSModeHintKey) }}
             </p>
           </div>
-          <div class="w-52">
-            <Select v-model="openaiResponsesWebSocketV2Mode" :options="openAIWSModeOptions" />
+          <div class="w-52 min-w-0 max-w-full">
+            <Select v-model="openaiResponsesWebSocketV2Mode" :options="openAIWSModeOptions" :aria-label="t('admin.accounts.openai.wsMode')" />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 export default {
   "subscriptionProgress": {
     "title": "Мои подписки",
-    "viewDetails": "Посмотреть детали подписки",
+    "viewDetails": "Подробнее о подписках",
     "activeCount": "{count} активная подписка | {count} активные подписки | {count} активных подписок",
     "daily": "Ежедневно",
     "weekly": "Еженедельно",
@@ -10,7 +10,7 @@ export default {
     "expired": "Истекла",
     "expiresToday": "Истекает сегодня",
     "expiresTomorrow": "Истекает завтра",
-    "viewAll": "Посмотреть все подписки",
+    "viewAll": "Все подписки",
     "noSubscriptions": "Нет активных подписок",
     "unlimited": "Без ограничений"
   },
@@ -100,9 +100,9 @@ export default {
   },
   "userSubscriptions": {
     "title": "Мои подписки",
-    "description": "Ваши подписки, расход квот и сроки действия",
-    "noActiveSubscriptions": "Нет активных подписок",
-    "noActiveSubscriptionsDesc": "У вас нет активных подписок. Обратитесь к администратору, чтобы получить подписку.",
+    "description": "Расход и сроки действия подписок",
+    "noActiveSubscriptions": "Подписок пока нет",
+    "noActiveSubscriptionsDesc": "Чтобы получить подписку, обратитесь к администратору.",
     "failedToLoad": "Не удалось загрузить подписки",
     "status": {
       "active": "Активна",
@@ -120,8 +120,8 @@ export default {
     "daysRemaining": "Остался {days} день | Осталось {days} дня | Осталось {days} дней",
     "expiresOn": "Истекает {date}",
     "resetIn": "Сброс через {time}",
-    "quotaEndsIn": "Срок действия квоты истечёт через {time}",
-    "windowNotActive": "Период учёта не активен",
+    "quotaEndsIn": "Квота истечёт через {time}",
+    "windowNotActive": "Период учёта не действует",
     "usageOf": "{used} из {limit}"
   },
   "onboarding": {

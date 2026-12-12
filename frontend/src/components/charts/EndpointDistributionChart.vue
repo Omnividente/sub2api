@@ -111,7 +111,7 @@
                   {{ formatCost(item.actual_cost) }}
                 </td>
                 <td v-if="showAccountCost" class="px-1 py-1.5 text-right text-orange-500 dark:text-orange-400">
-                  ${{ formatCost(item.account_cost ?? 0) }}
+                  {{ formatCost(item.account_cost ?? 0) }}
                 </td>
                 <td class="px-1 py-1.5 text-right text-gray-400 dark:text-gray-500">
                   {{ formatCost(item.cost) }}
@@ -138,15 +138,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'
 import { Doughnut } from 'vue-chartjs'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import UserBreakdownSubTable from './UserBreakdownSubTable.vue'
-import type { EndpointStat, UserBreakdownItem } from '@/types'
-import { getUserBreakdown } from '@/api/admin/dashboard'
-import { formatCompactNumber, formatCurrency, formatNumberLocaleString } from '@/utils/format'
+import type { EndpointStat } from '@/types'
+import { useUserBreakdown } from '@/composables/useUserBreakdown'
+import { formatCompactNumber, formatCurrency, formatNumberLocaleString, formatPercent } from '@/utils/format'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -191,32 +191,16 @@ const emit = defineEmits<{
   'update:source': [value: EndpointSource]
 }>()
 
-const expandedKey = ref<string | null>(null)
-const breakdownItems = ref<UserBreakdownItem[]>([])
-const breakdownLoading = ref(false)
+const { expandedKey, breakdownItems, breakdownLoading, toggleUserBreakdown } = useUserBreakdown()
 
-const toggleBreakdown = async (endpoint: string) => {
-  if (expandedKey.value === endpoint) {
-    expandedKey.value = null
-    return
-  }
-  expandedKey.value = endpoint
-  breakdownLoading.value = true
-  breakdownItems.value = []
-  try {
-    const res = await getUserBreakdown({
-      ...props.filters,
-      start_date: props.startDate,
-      end_date: props.endDate,
-      endpoint,
-      endpoint_type: props.source,
-    })
-    breakdownItems.value = res.users || []
-  } catch {
-    breakdownItems.value = []
-  } finally {
-    breakdownLoading.value = false
-  }
+const toggleBreakdown = (endpoint: string) => {
+  return toggleUserBreakdown(endpoint, {
+    ...props.filters,
+    start_date: props.startDate,
+    end_date: props.endDate,
+    endpoint,
+    endpoint_type: props.source,
+  })
 }
 
 const chartColors = [
@@ -275,11 +259,11 @@ const doughnutOptions = computed(() => ({
         label: (context: any) => {
           const value = context.raw as number
           const total = context.dataset.data.reduce((a: number, b: number) => a + b, 0)
-          const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0'
+          const percentage = formatPercent(total > 0 ? value / total : 0, 1, locale.value)
           const formattedValue = props.metric === 'actual_cost'
             ? formatCost(value)
             : formatTokens(value)
-          return `${context.label}: ${formattedValue} (${percentage}%)`
+          return `${context.label}: ${formattedValue} (${percentage})`
         }
       }
     }

@@ -31,6 +31,7 @@ import PendingOAuthCreateAccountForm, {
   type PendingOAuthCreateAccountPayload
 } from '@/components/auth/PendingOAuthCreateAccountForm.vue'
 import { apiClient } from '@/api/client'
+import { extractApiErrorMessage } from '@/utils/apiError'
 import { useAuthStore, useAppStore } from '@/stores'
 import {
   persistOAuthTokenContext,
@@ -57,11 +58,6 @@ function sanitizeRedirectPath(path: string | null | undefined): string {
   if (path.includes('://')) return '/dashboard'
   if (path.includes('\n') || path.includes('\r')) return '/dashboard'
   return path
-}
-
-function getRequestErrorMessage(error: unknown, fallback: string): string {
-  const err = error as { message?: string; response?: { data?: { detail?: string; message?: string } } }
-  return err.response?.data?.detail || err.response?.data?.message || err.message || fallback
 }
 
 async function handleCreateAccount(payload: PendingOAuthCreateAccountPayload) {
@@ -113,13 +109,13 @@ async function handleCreateAccount(payload: PendingOAuthCreateAccountPayload) {
     accountActionError.value = t('auth.loginFailed')
   } catch (e: unknown) {
     // 全局"开放注册"关闭且未开启钉钉企业模式豁免时，引导用户去绑定已有账户而非死路
-    const err = e as { response?: { data?: { reason?: string } } }
-    if (err.response?.data?.reason === 'REGISTRATION_DISABLED') {
+    const err = e as { reason?: string; response?: { data?: { reason?: string } } }
+    if ((err.reason ?? err.response?.data?.reason) === 'REGISTRATION_DISABLED') {
       appStore.showInfo(t('auth.dingtalk.registrationDisabledRedirectToBind'))
       navigateToBindLogin(payload.email)
       return
     }
-    accountActionError.value = getRequestErrorMessage(e, t('auth.loginFailed'))
+    accountActionError.value = extractApiErrorMessage(e, t('auth.loginFailed'))
   } finally {
     isSubmitting.value = false
   }

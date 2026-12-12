@@ -84,10 +84,10 @@ export function extractLocalizedApiErrorMessage(err: unknown): string | undefine
   const locale = getLocale()
   if (typeof reason === 'string' && Object.prototype.hasOwnProperty.call(accountValidationReasons, reason)) {
     const key = `errors.api.${reason}`
-    if (!i18n.global.te(key, locale)) return reason
+    if (!i18n.global.te(key, locale)) return undefined
     if (reason === 'OPENAI_BULK_TARGET_INVALID') {
       const accountID = (error.metadata ?? error.response?.data?.metadata)?.account_id
-      const detail = error.response?.data?.message ?? error.message
+      const detail = error.response?.data?.message || error.response?.data?.detail || error.message
       if (typeof accountID !== 'string' || !accountID) return detail || reason
       const summary = i18n.global.t(key, { account_id: accountID })
       return detail ? `${summary}\n${detail}` : summary
@@ -208,12 +208,11 @@ export function extractApiErrorMessage(
   // Plain object from API client interceptor (most common case)
   if (typeof err === 'object' && err !== null) {
     const e = err as ApiErrorLike
-    // Interceptor shape: { message, error }
-    if (e.message) return e.message
-    if (e.error) return e.error
-    // Legacy axios shape: { response.data.detail }
+    // Prefer the API explanation to a transport-layer error message.
     if (e.response?.data?.detail) return e.response.data.detail
     if (e.response?.data?.message) return e.response.data.message
+    if (e.message) return e.message
+    if (e.error) return e.error
   }
 
   // Standard Error

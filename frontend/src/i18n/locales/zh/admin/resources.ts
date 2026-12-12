@@ -136,6 +136,8 @@ export default {
       },
       noProxiesYet: '暂无代理',
       createFirstProxy: '添加您的第一个代理以开始使用。',
+      noMatchingProxies: '没有符合条件的代理',
+      changeFilters: '请修改搜索内容或筛选条件。',
       testConnection: '测试连接',
       qualityCheck: '质量检测',
       batchQualityCheck: '批量质量检测',

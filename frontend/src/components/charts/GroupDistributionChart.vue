@@ -108,15 +108,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'
 import { Doughnut } from 'vue-chartjs'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import UserBreakdownSubTable from './UserBreakdownSubTable.vue'
-import type { GroupStat, UserBreakdownItem } from '@/types'
-import { getUserBreakdown } from '@/api/admin/dashboard'
-import { formatCompactNumber, formatCurrency, formatNumberLocaleString } from '@/utils/format'
+import type { GroupStat } from '@/types'
+import { useUserBreakdown } from '@/composables/useUserBreakdown'
+import { formatCompactNumber, formatCurrency, formatNumberLocaleString, formatPercent } from '@/utils/format'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
@@ -146,34 +146,17 @@ const emit = defineEmits<{
   'update:metric': [value: DistributionMetric]
 }>()
 
-const expandedKey = ref<string | null>(null)
-const breakdownItems = ref<UserBreakdownItem[]>([])
-const breakdownLoading = ref(false)
+const { expandedKey, breakdownItems, breakdownLoading, toggleUserBreakdown } = useUserBreakdown()
 const showAccountCost = computed(() => props.showAccountCost)
 const distributionColspan = computed(() => showAccountCost.value ? 6 : 5)
 
-const toggleBreakdown = async (type: string, id: number | string) => {
-  const key = `${type}-${id}`
-  if (expandedKey.value === key) {
-    expandedKey.value = null
-    return
-  }
-  expandedKey.value = key
-  breakdownLoading.value = true
-  breakdownItems.value = []
-  try {
-    const res = await getUserBreakdown({
-      ...props.filters,
-      start_date: props.startDate,
-      end_date: props.endDate,
-      group_id: Number(id),
-    })
-    breakdownItems.value = res.users || []
-  } catch {
-    breakdownItems.value = []
-  } finally {
-    breakdownLoading.value = false
-  }
+const toggleBreakdown = (type: string, id: number | string) => {
+  return toggleUserBreakdown(`${type}-${id}`, {
+    ...props.filters,
+    start_date: props.startDate,
+    end_date: props.endDate,
+    group_id: Number(id),
+  })
 }
 
 const chartColors = [
@@ -223,11 +206,11 @@ const doughnutOptions = computed(() => ({
         label: (context: any) => {
           const value = context.raw as number
           const total = context.dataset.data.reduce((a: number, b: number) => a + b, 0)
-          const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0'
+          const percentage = formatPercent(total > 0 ? value / total : 0, 1, locale.value)
           const formattedValue = props.metric === 'actual_cost'
             ? formatCost(value)
             : formatTokens(value)
-          return `${context.label}: ${formattedValue} (${percentage}%)`
+          return `${context.label}: ${formattedValue} (${percentage})`
         }
       }
     }

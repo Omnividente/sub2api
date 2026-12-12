@@ -44,7 +44,7 @@ describe('OpenAI account validation errors', () => {
       })
       for (const shape of [error, { response: { data: error } }]) {
         const message = extractApiErrorMessage(shape)
-        expect(message).toContain('Аккаунт № 92')
+        expect(message).toContain('К аккаунту № 92')
         expect(message).toContain('requires the chat_completions endpoint capability')
       }
       expect(error.reason).toBe('OPENAI_BULK_TARGET_INVALID')
@@ -53,13 +53,19 @@ describe('OpenAI account validation errors', () => {
     }
   })
 
-  it('keeps the original reason if the translation is missing', () => {
+  it('keeps the server message if the translation is missing', () => {
     const reason = 'OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED'
     const hasTranslation = vi.spyOn(i18n.global, 'te').mockReturnValue(false)
     try {
-      expect(extractApiErrorMessage({ status: 400, reason, message: 'Backend validation message' })).toBe(reason)
+      expect(extractApiErrorMessage({ status: 400, reason, message: 'Backend validation message' })).toBe('Backend validation message')
     } finally {
       hasTranslation.mockRestore()
     }
+  })
+
+  it('keeps the unknown server explanation instead of the Axios error', () => {
+    const data = { reason: 'CUSTOM_OAUTH_ERROR', message: 'This provider rejected the request' }
+    expect(extractApiErrorMessage({ message: 'Request failed with status code 400', response: { data } })).toBe(data.message)
+    expect(extractApiErrorMessage(data)).toBe(data.message)
   })
 })

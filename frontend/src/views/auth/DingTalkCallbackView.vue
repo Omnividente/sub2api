@@ -243,6 +243,7 @@ import PendingOAuthCreateAccountForm, {
   type PendingOAuthCreateAccountPayload
 } from '@/components/auth/PendingOAuthCreateAccountForm.vue'
 import { apiClient } from '@/api/client'
+import { extractApiErrorMessage } from '@/utils/apiError'
 import { useAuthStore, useAppStore } from '@/stores'
 import {
   exchangePendingOAuthCompletion,
@@ -539,11 +540,6 @@ function switchToCreateAccountMode() {
   accountActionError.value = ''
 }
 
-function getRequestErrorMessage(error: unknown, fallback: string): string {
-  const err = error as { message?: string; response?: { data?: { detail?: string; message?: string } } }
-  return err.response?.data?.detail || err.response?.data?.message || err.message || fallback
-}
-
 function isCreateAccountRecoveryError(error: unknown): boolean {
   const data = (error as {
     response?: {
@@ -652,9 +648,7 @@ async function handleSubmitInvitation() {
     )
     await finalizePendingAccountResponse(completion)
   } catch (e: unknown) {
-    const err = e as { message?: string; response?: { data?: { message?: string } } }
-    invitationError.value =
-      err.response?.data?.message || err.message || t('auth.dingtalk.completeRegistrationFailed')
+    invitationError.value = extractApiErrorMessage(e, t('auth.dingtalk.completeRegistrationFailed'))
   } finally {
     isSubmitting.value = false
   }
@@ -666,7 +660,7 @@ async function handleContinueLogin() {
     const completion = await exchangePendingOAuthCompletion(currentAdoptionDecision()) as DingTalkPendingActionResponse
     await finalizePendingAccountResponse(completion)
   } catch (e: unknown) {
-    errorMessage.value = getRequestErrorMessage(e, t('auth.loginFailed'))
+    errorMessage.value = extractApiErrorMessage(e, t('auth.loginFailed'))
     needsAdoptionConfirmation.value = false
   } finally {
     isSubmitting.value = false
@@ -700,7 +694,7 @@ async function handleCreateAccount(payload: PendingOAuthCreateAccountPayload) {
       switchToBindLoginMode(payload.email.trim())
       return
     }
-    accountActionError.value = getRequestErrorMessage(e, t('auth.loginFailed'))
+    accountActionError.value = extractApiErrorMessage(e, t('auth.loginFailed'))
   } finally {
     isSubmitting.value = false
   }
@@ -721,7 +715,7 @@ async function handleBindLogin() {
     })
     await finalizePendingAccountResponse(data)
   } catch (e: unknown) {
-    accountActionError.value = getRequestErrorMessage(e, t('auth.loginFailed'))
+    accountActionError.value = extractApiErrorMessage(e, t('auth.loginFailed'))
   } finally {
     isSubmitting.value = false
   }
@@ -743,7 +737,7 @@ async function handleSubmitTotpChallenge() {
     appStore.showSuccess(t('auth.loginSuccess'))
     await router.replace(redirectTo.value)
   } catch (e: unknown) {
-    totpError.value = getRequestErrorMessage(e, t('auth.loginFailed'))
+    totpError.value = extractApiErrorMessage(e, t('auth.loginFailed'))
   } finally {
     isSubmitting.value = false
   }
@@ -839,7 +833,7 @@ onMounted(async () => {
     await finalizeCompletion(completion, completionRedirect)
   } catch (e: unknown) {
     clearPendingAuthSession()
-    errorMessage.value = getRequestErrorMessage(e, t('auth.loginFailed'))
+    errorMessage.value = extractApiErrorMessage(e, t('auth.loginFailed'))
     isProcessing.value = false
   }
 })

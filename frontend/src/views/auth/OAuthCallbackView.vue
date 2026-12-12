@@ -79,10 +79,13 @@
         </div>
       </div>
 
-      <div v-else-if="invalidCallback" class="card p-6 text-center">
+      <div v-else-if="callbackError" class="card p-6 text-center">
         <h1 class="text-lg font-semibold text-gray-900 dark:text-white">
           {{ t('auth.oauth.invalidCallbackTitle') }}
         </h1>
+        <p role="alert" class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          {{ callbackError }}
+        </p>
         <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
           {{ t('auth.oauth.invalidCallbackHint') }}
         </p>
@@ -152,6 +155,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useClipboard } from '@/composables/useClipboard'
 import { useAppStore, useAuthStore } from '@/stores'
 import { apiClient } from '@/api/client'
+import { extractApiErrorMessage } from '@/utils/apiError'
 import { buildApiUrl } from '@/api/url'
 import {
   exchangePendingOAuthCompletion,
@@ -181,7 +185,7 @@ const invitationCode = ref('')
 const registrationError = ref('')
 const pendingProvider = ref<'github' | 'google'>('github')
 const redirectTo = ref('/dashboard')
-const invalidCallback = ref(false)
+const callbackError = ref('')
 const EMAIL_OAUTH_PENDING_PROVIDER_KEY = 'email_oauth_pending_provider'
 
 type EmailOAuthPendingCompletion = Partial<OAuthTokenResponse> & {
@@ -196,7 +200,7 @@ type EmailOAuthPendingCompletion = Partial<OAuthTokenResponse> & {
 const code = computed(() => (route.query.code as string) || '')
 const state = computed(() => (route.query.state as string) || '')
 const error = computed(
-  () => (route.query.error as string) || (route.query.error_description as string) || ''
+  () => (route.query.error_description as string) || (route.query.error as string) || ''
 )
 
 const fullUrl = computed(() => {
@@ -310,12 +314,9 @@ async function resumePendingEmailOAuth() {
       return
     }
 
-    appStore.showError(completion.error || t('auth.loginFailed'))
+    callbackError.value = completion.error || t('auth.loginFailed')
   } catch (e: unknown) {
-    const err = e as { message?: string; response?: { data?: { message?: string } } }
-    const message = err.response?.data?.message || err.message || t('auth.loginFailed')
-    appStore.showError(message)
-    invalidCallback.value = true
+    callbackError.value = extractApiErrorMessage(e, t('auth.loginFailed'))
   } finally {
     if (!needsRegistrationCompletion.value) {
       isProcessing.value = false
@@ -355,9 +356,7 @@ async function handleSubmitRegistration() {
     )
     await finalizeTokenResponse(data, redirectTo.value)
   } catch (e: unknown) {
-    const err = e as { message?: string; response?: { data?: { message?: string } } }
-    registrationError.value =
-      err.response?.data?.message || err.message || t('auth.oidc.completeRegistrationFailed')
+    registrationError.value = extractApiErrorMessage(e, t('auth.oidc.completeRegistrationFailed'))
   } finally {
     isSubmitting.value = false
   }
@@ -371,9 +370,10 @@ onMounted(async () => {
     params.get('error_description') || params.get('error_message') || ''
 
   if (fragmentError) {
-    appStore.showError(fragmentErrorDescription || fragmentError)
+    callbackError.value = fragmentErrorDescription || fragmentError
     return
   }
+  if (error.value) return
   if (!tokenResponse) {
     if (route.path === '/auth/oauth/callback') {
       const pendingEmailOAuthProvider = readPendingEmailOAuthProvider()
@@ -390,8 +390,7 @@ onMounted(async () => {
   try {
     await finalizeTokenResponse(tokenResponse, params.get('redirect') || '/dashboard')
   } catch (error: unknown) {
-    const message = (error as { message?: string })?.message || t('auth.loginFailed')
-    appStore.showError(message)
+    callbackError.value = extractApiErrorMessage(error, t('auth.loginFailed'))
     isProcessing.value = false
   }
 })
@@ -399,9 +398,7 @@ onMounted(async () => {
 watch(
   error,
   (message) => {
-    if (message) {
-      appStore.showError(message)
-    }
+    if (message) callbackError.value = message
   },
   { immediate: true }
 )

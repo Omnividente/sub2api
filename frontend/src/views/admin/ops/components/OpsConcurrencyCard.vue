@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { opsAPI, type OpsAccountAvailabilityStatsResponse, type OpsConcurrencyStatsResponse, type OpsUserConcurrencyStatsResponse } from '@/api/admin/ops'
+import { formatOpsDurationUnit } from '../utils/opsFormatters'
 
 interface Props {
   platformFilter?: string
@@ -14,7 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
   groupIdFilter: null
 })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const loading = ref(false)
 const errorMessage = ref('')
@@ -320,12 +321,10 @@ function getLoadTextClass(loadPct: number): string {
 }
 
 function formatDuration(seconds: number): string {
-  if (seconds <= 0) return '0s'
-  if (seconds < 60) return `${Math.round(seconds)}s`
+  if (seconds < 60) return formatOpsDurationUnit(Math.max(0, Math.round(seconds)), 'second', locale.value)
   const minutes = Math.floor(seconds / 60)
-  if (minutes < 60) return `${minutes}m`
-  const hours = Math.floor(minutes / 60)
-  return `${hours}h`
+  if (minutes < 60) return formatOpsDurationUnit(minutes, 'minute', locale.value)
+  return formatOpsDurationUnit(Math.floor(minutes / 60), 'hour', locale.value)
 }
 
 
@@ -367,7 +366,7 @@ watch(
         <!-- 刷新按钮 -->
         <button
           class="flex items-center gap-1 rounded-lg bg-gray-100 px-2 py-1 text-[11px] font-semibold text-gray-700 transition-colors hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-dark-700 dark:text-gray-300 dark:hover:bg-dark-600"
-          :disabled="loading"
+          :disabled="loading || !realtimeEnabled"
           :title="t('common.refresh')"
           @click="loadData"
         >
@@ -378,17 +377,15 @@ watch(
       </div>
     </div>
 
-    <!-- 错误提示 -->
-    <div v-if="errorMessage" class="mb-3 shrink-0 rounded-xl bg-red-50 p-2.5 text-xs text-red-600 dark:bg-red-900/20 dark:text-red-400">
-      {{ errorMessage }}
-    </div>
-
     <!-- 禁用状态 -->
     <div
       v-if="!realtimeEnabled"
       class="flex flex-1 items-center justify-center rounded-xl border border-dashed border-gray-200 text-sm text-gray-500 dark:border-dark-700 dark:text-gray-400"
     >
       {{ t('admin.ops.concurrency.disabledHint') }}
+    </div>
+    <div v-else-if="errorMessage" class="mb-3 shrink-0 rounded-xl bg-red-50 p-2.5 text-xs text-red-600 dark:bg-red-900/20 dark:text-red-400" role="status">
+      {{ errorMessage }}
     </div>
 
     <!-- 数据展示区域 -->
@@ -404,7 +401,10 @@ watch(
       </div>
 
       <!-- 空状态 -->
-      <div v-if="displayRows.length === 0" class="flex flex-1 items-center justify-center text-sm text-gray-500 dark:text-gray-400">
+      <div v-if="loading && displayRows.length === 0" class="flex flex-1 items-center justify-center text-sm text-gray-500 dark:text-gray-400" role="status">
+        {{ t('common.loading') }}
+      </div>
+      <div v-else-if="displayRows.length === 0" class="flex flex-1 items-center justify-center text-sm text-gray-500 dark:text-gray-400">
         {{ t('admin.ops.concurrency.empty') }}
       </div>
 

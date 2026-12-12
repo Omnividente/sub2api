@@ -69,7 +69,7 @@ describe('RedeemView refresh after redemption', () => {
       expect(showError).not.toHaveBeenCalled()
       expect(showWarning).toHaveBeenCalledWith('redeem.userRefreshFailed')
       expect(showSuccess).toHaveBeenCalledWith('redeem.codeRedeemSuccess')
-      expect(wrapper.text()).toContain('Code applied')
+      expect(wrapper.text()).toContain('redeem.redeemSuccess')
       expect(wrapper.text()).not.toContain('redeem.failedToRedeem')
       expect((wrapper.get('input#code').element as HTMLInputElement).value).toBe('')
       expect((wrapper.get('input#code').element as HTMLInputElement).disabled).toBe(false)
@@ -116,6 +116,23 @@ describe('RedeemView refresh after redemption', () => {
     expect(getHistory).toHaveBeenLastCalledWith(1, 100)
     expect(wrapper.text()).toContain('102')
     expect(button('pagination.previous').attributes('disabled')).toBeDefined()
+    wrapper.unmount()
+  })
+
+  it('shows a load error until a retry successfully loads empty history', async () => {
+    getHistory.mockRejectedValueOnce(new Error('Network error')).mockResolvedValueOnce({ items: [], total: 0 })
+    const wrapper = mount(RedeemView, {
+      global: { stubs: { AppLayout: { template: '<div><slot /></div>' }, Icon: true } },
+    })
+    await flushPromises()
+
+    expect(wrapper.get('[role="alert"]').text()).toBe('redeem.historyLoadFailed')
+    expect(wrapper.text()).not.toContain('redeem.historyWillAppear')
+    await wrapper.findAll('button').find(button => button.text() === 'common.refresh')!.trigger('click')
+    await flushPromises()
+
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('redeem.historyWillAppear')
     wrapper.unmount()
   })
 
@@ -229,7 +246,7 @@ describe('RedeemView refresh after redemption', () => {
 
     expect(showError).toHaveBeenCalledWith('redeem.redeemFailed')
     expect(wrapper.text()).toContain('Invalid code')
-    expect(wrapper.text()).not.toContain('Code applied')
+    expect(wrapper.text()).not.toContain('redeem.redeemSuccess')
     expect((wrapper.get('input#code').element as HTMLInputElement).value).toBe(' REDEEM-CODE ')
     expect(refreshUser).not.toHaveBeenCalled()
     expect(fetchActiveSubscriptions).not.toHaveBeenCalled()
