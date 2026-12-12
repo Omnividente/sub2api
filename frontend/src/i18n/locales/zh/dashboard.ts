@@ -1078,7 +1078,12 @@ export default {
       REDEEM_CODE_NOT_FOUND: "未找到兑换码。",
       REDEEM_CODE_USED: "此兑换码已使用。",
       REDEEM_CODE_EXPIRED: "此兑换码已过期。",
-      SERVICE_UNAVAILABLE: "服务暂时不可用。请稍后重试。"
+      SERVICE_UNAVAILABLE: "服务暂时不可用。请稍后重试。",
+      OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_INVALID: "忽略 default 档位降级的计费设置只能为 true 或 false。",
+      OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_ACCOUNT_INVALID: "忽略 default 档位降级的计费设置仅对 OpenAI API Key 账号可用。",
+      OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED: "若要在上游返回 default 时保留 Fast / Ultrafast 计费，请填写自定义 HTTP(S) 基础地址。",
+      OPENAI_AUTO_RESET_CREDIT_CONDITION_INVALID: "自动重置的触发条件只能为 true 或 false。",
+      OPENAI_AUTO_RESET_CREDIT_CONDITION_REQUIRED: "请至少选择一个自动重置的用量窗口。"
     },
     somethingWentWrong: '出错了',
     pageNotFound: '页面未找到',

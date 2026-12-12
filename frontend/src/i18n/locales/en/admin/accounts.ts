@@ -1127,12 +1127,12 @@ export default {
       autoResetCredit: {
 	    title: 'Automatically use reset credits',
 	    hint: 'Uses the earliest-expiring available credit only when actual usage reaches a threshold. Off by default; the account remains paused if no credit is available or reset fails.',
-	    condition5h: 'Trigger on 5h',
-	    condition7d: 'Trigger on 7d',
-	    conditionRequired: 'Select at least one automatic reset condition.',
+	    condition5h: 'Use the 5-hour usage threshold',
+	    condition7d: 'Use the 7-day usage threshold',
+	    conditionRequired: 'Select at least one usage period for automatic reset.',
 	    threshold5h: '5h auto-reset threshold (%)',
 	    threshold7d: '7d auto-reset threshold (%)',
-	    thresholdHint: 'Selected windows are evaluated independently. Enter 0.1–100; both default to 100.',
+	    thresholdHint: 'A reset is triggered when usage in any selected window reaches its threshold. Enter 0.1–100%; both thresholds default to 100%.',
 	    thresholdInvalid: 'Automatic reset-credit thresholds must be between 0.1% and 100%.'
 	  },
       // Quota control (Anthropic OAuth/SetupToken only)

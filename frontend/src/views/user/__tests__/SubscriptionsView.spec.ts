@@ -1,0 +1,67 @@
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import i18n, { loadLocaleMessages } from '@/i18n'
+import SubscriptionsView from '../SubscriptionsView.vue'
+
+const getMySubscriptions = vi.hoisted(() => vi.fn())
+
+vi.mock('@/api/subscriptions', () => ({
+  default: { getMySubscriptions }
+}))
+vi.mock('@/stores/app', () => ({
+  useAppStore: () => ({ showError: vi.fn() })
+}))
+vi.mock('vue-router', () => ({ useRouter: () => ({ push: vi.fn() }) }))
+
+enableAutoUnmount(afterEach)
+
+describe('SubscriptionsView in Russian', () => {
+  it('localizes dates, remaining days and quota countdowns in subscription cards', async () => {
+    await loadLocaleMessages('ru')
+    const previousLocale = i18n.global.locale.value
+    const now = new Date(2026, 8, 22, 12)
+    const date = (days: number, hours = 0, minutes = 0) =>
+      new Date(2026, 8, 22 + days, 12 + hours, minutes).toISOString()
+    const subscriptions = [
+      { id: 1, group_id: 1, expires_at: date(0, 3, 25), starts_at: date(0, -5), daily_window_start: date(0, -2) },
+      { id: 2, group_id: 2, expires_at: date(0, 0, 40), starts_at: date(0, -5), daily_window_start: date(0, -2) },
+      { id: 3, group_id: 3, expires_at: date(1), starts_at: date(-1), daily_window_start: date(0, -3) },
+      { id: 4, group_id: 4, expires_at: date(21), starts_at: date(-3), weekly_window_start: date(-5, 6) },
+      { id: 5, group_id: 5, expires_at: date(2), starts_at: date(-2) },
+      { id: 6, group_id: 6, expires_at: date(5), starts_at: date(-2) }
+    ].map(({ id, ...subscription }) => ({
+      id,
+      status: 'active' as const,
+      group: { name: `Plan ${id}`, platform: 'openai' as const, daily_limit_usd: 10, weekly_limit_usd: 50 },
+      ...subscription
+    }))
+    getMySubscriptions.mockResolvedValue(subscriptions)
+    i18n.global.locale.value = 'ru'
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(now)
+
+    try {
+      const wrapper = mount(SubscriptionsView, {
+        global: {
+          plugins: [i18n],
+          stubs: { AppLayout: { template: '<div><slot /></div>' }, Icon: true }
+        }
+      })
+      await flushPromises()
+
+      const text = wrapper.text()
+      expect(text).toContain('22.09.2026, 15:25 (Сегодня)')
+      expect(text).toContain('23.09.2026, 12:00 (Завтра)')
+      expect(text).toContain('Остался 21 день (13.10.2026, 12:00)')
+      expect(text).toContain('Осталось 2 дня')
+      expect(text).toContain('Осталось 5 дней')
+      expect(text).toContain('Срок действия квоты истечёт через 3 ч 25 мин')
+      expect(text).toContain('Срок действия квоты истечёт через 40 мин')
+      expect(text).toContain('Сброс через 21 ч 0 мин')
+      expect(text).toContain('Сброс через 2 д 6 ч')
+    } finally {
+      i18n.global.locale.value = previousLocale
+      vi.useRealTimers()
+    }
+  })
+})

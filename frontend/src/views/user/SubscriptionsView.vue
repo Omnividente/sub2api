@@ -356,14 +356,14 @@ function getExpirationClass(expiresAt: string): string {
 
 function formatDurationParts(parts: RemainingDurationParts): string {
   if (parts.days > 0) {
-    return `${parts.days}d ${parts.hours}h`
+    return t('common.time.countdown.daysHours', { d: parts.days, h: parts.hours })
   }
 
   if (parts.hours > 0) {
-    return `${parts.hours}h ${parts.minutes}m`
+    return t('common.time.countdown.hoursMinutes', { h: parts.hours, m: parts.minutes })
   }
 
-  return `${parts.minutes}m`
+  return t('common.time.countdown.minutes', { m: parts.minutes })
 }
 
 function formatDailyUsageWindow(subscription: UserSubscription): string {

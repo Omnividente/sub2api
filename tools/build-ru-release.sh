@@ -61,7 +61,7 @@ fi
 
 node_version=24.17.0
 pnpm_version=9.15.9
-go_version=1.27.4
+go_version=1.27.5
 build_type=ru
 epoch=$(git show -s --format=%ct "$commit")
 build_date=$(date -u -d "@$epoch" +%Y-%m-%dT%H:%M:%SZ)

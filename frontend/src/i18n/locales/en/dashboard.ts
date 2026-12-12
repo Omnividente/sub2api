@@ -1074,7 +1074,12 @@ export default {
       REDEEM_CODE_NOT_FOUND: "Redemption code not found.",
       REDEEM_CODE_USED: "This redemption code has already been used.",
       REDEEM_CODE_EXPIRED: "This redemption code has expired.",
-      SERVICE_UNAVAILABLE: "The service is temporarily unavailable. Try again later."
+      SERVICE_UNAVAILABLE: "The service is temporarily unavailable. Try again later.",
+      OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_INVALID: "The billing setting for default tier responses must be true or false.",
+      OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_ACCOUNT_INVALID: "The billing setting for default tier responses is only available for OpenAI API key accounts.",
+      OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED: "Enter a custom HTTP(S) base URL to keep Fast / Ultrafast pricing for default tier responses.",
+      OPENAI_AUTO_RESET_CREDIT_CONDITION_INVALID: "Automatic reset conditions must be true or false.",
+      OPENAI_AUTO_RESET_CREDIT_CONDITION_REQUIRED: "Select at least one usage period for automatic reset."
     },
     somethingWentWrong: 'Something went wrong',
     pageNotFound: 'Page not found',

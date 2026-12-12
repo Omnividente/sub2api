@@ -1664,6 +1664,7 @@ import {
   resolveOpenAIWSModeHintKey
 } from '@/utils/openaiWsMode'
 import type { OpenAIWSMode } from '@/utils/openaiWsMode'
+import { extractApiErrorMessage } from '@/utils/apiError'
 interface Props {
   show: boolean
   accountIds: number[]
@@ -2521,7 +2522,7 @@ const submitBulkUpdate = async (baseUpdates: Record<string, unknown>) => {
     } else if (error.reason === 'OPENAI_LONG_CONTEXT_PARENT_REQUIRED') {
       appStore.showError(t('admin.accounts.bulkEdit.longContextParentRequired'))
     } else {
-      appStore.showError(error.message || t('admin.accounts.bulkEdit.failed'))
+      appStore.showError(extractApiErrorMessage(error, t('admin.accounts.bulkEdit.failed')))
       console.error('Error bulk updating accounts:', error)
     }
   } finally {

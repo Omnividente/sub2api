@@ -67,3 +67,28 @@ describe('Russian count forms', () => {
     expect(i18n.global.t('admin.accounts.modelCount', { count: count.toLocaleString('ru-RU') }, count)).toBe(expected)
   })
 })
+
+describe('OpenAI account copy', () => {
+  it.each(['en', 'zh', 'ru'] as const)('renders new account controls and hints in %s', async (locale) => {
+    localStorage.setItem(localeKey, locale)
+    // Load after setting the saved locale so initialization starts in that locale.
+    const { i18n, initI18n } = await import('../index')
+    await initI18n()
+
+    for (const key of [
+      'openai.ignoreDefaultServiceTierDowngrade',
+      'openai.ignoreDefaultServiceTierDowngradeDesc',
+      'openai.ignoreDefaultServiceTierDowngradeCustomBaseUrlHint',
+      'autoResetCredit.condition5h',
+      'autoResetCredit.condition7d',
+      'autoResetCredit.conditionRequired',
+      'autoResetCredit.thresholdHint',
+    ]) {
+      const path = `admin.accounts.${key}`
+      expect(i18n.global.te(path, locale), path).toBe(true)
+      const message = i18n.global.t(path)
+      expect(message.trim(), path).not.toBe('')
+      expect(message, path).not.toBe(path)
+    }
+  })
+})
