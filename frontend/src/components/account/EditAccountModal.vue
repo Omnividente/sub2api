@@ -2196,7 +2196,7 @@
               {{ t(openAIWSModeHintKey) }}
             </p>
           </div>
-          <div class="w-52 min-w-0 max-w-full">
+          <div class="w-full min-w-0 sm:w-64">
             <Select v-model="openaiResponsesWebSocketV2Mode" data-testid="edit-openai-ws-mode-select" :options="openAIWSModeOptions" :aria-label="t('admin.accounts.openai.wsMode')" />
           </div>
         </div>

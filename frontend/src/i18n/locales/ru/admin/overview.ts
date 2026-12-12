@@ -53,7 +53,7 @@ export default {
     "cache": "Кэш",
     "actual": "Списано",
     "standard": "По базовому тарифу",
-    "accountCost": "Затраты аккаунта",
+    "accountCost": "Расход по аккаунту",
     "noDataAvailable": "Нет данных",
     "recentUsage": "Последние запросы",
     "actualSpending": "Списано ($)",

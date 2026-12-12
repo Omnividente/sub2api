@@ -191,7 +191,7 @@ export default {
     "ops": "Операции",
     "promoCodes": "Промокоды",
     "settings": "Настройки",
-    "myAccount": "Мой аккаунт",
+    "myAccount": "Личный кабинет",
     "lightMode": "Светлая тема",
     "darkMode": "Тёмная тема",
     "collapse": "Свернуть",
