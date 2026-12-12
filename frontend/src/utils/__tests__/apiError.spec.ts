@@ -32,19 +32,22 @@ describe('OpenAI account validation errors', () => {
     }
   })
 
-  it('identifies the incompatible account in a bulk settings error', async () => {
+  it('identifies the incompatible account and preserves the server detail', async () => {
     const previousLocale = i18n.global.locale.value
     await loadLocaleMessages('ru')
     i18n.global.locale.value = 'ru'
     try {
-      const error = {
+      const error = Object.freeze({
         reason: 'OPENAI_BULK_TARGET_INVALID',
-        message: 'account 92: ignoring default service_tier downgrade requires a custom HTTP(S) base URL',
+        message: 'account 92: a forced Responses route requires the chat_completions endpoint capability',
         metadata: { account_id: '92' },
-      }
+      })
       for (const shape of [error, { response: { data: error } }]) {
-        expect(extractApiErrorMessage(shape)).toContain('Аккаунт № 92')
+        const message = extractApiErrorMessage(shape)
+        expect(message).toContain('Аккаунт № 92')
+        expect(message).toContain('requires the chat_completions endpoint capability')
       }
+      expect(error.reason).toBe('OPENAI_BULK_TARGET_INVALID')
     } finally {
       i18n.global.locale.value = previousLocale
     }

@@ -87,7 +87,10 @@ export function extractLocalizedApiErrorMessage(err: unknown): string | undefine
     if (!i18n.global.te(key, locale)) return reason
     if (reason === 'OPENAI_BULK_TARGET_INVALID') {
       const accountID = (error.metadata ?? error.response?.data?.metadata)?.account_id
-      return typeof accountID === 'string' && accountID ? i18n.global.t(key, { account_id: accountID }) : reason
+      const detail = error.response?.data?.message ?? error.message
+      if (typeof accountID !== 'string' || !accountID) return detail || reason
+      const summary = i18n.global.t(key, { account_id: accountID })
+      return detail ? `${summary}\n${detail}` : summary
     }
     return i18n.global.t(key)
   }
