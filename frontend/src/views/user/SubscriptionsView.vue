@@ -304,7 +304,12 @@ async function loadSubscriptions() {
 
 function formatQuotaAmount(value: number): string {
   if (locale.value !== 'ru') return '$' + value.toFixed(2)
-  return formatCurrency(value, 'USD', { fractionDigits: value > 0 && value < 0.01 ? 10 : 2, locale: locale.value })
+  const abs = Math.abs(value)
+  return formatCurrency(value, 'USD', {
+    fractionDigits: abs > 0 && abs < 0.01 ? 10 : 2,
+    minimumFractionDigits: 2,
+    locale: locale.value
+  })
 }
 
 function getProgressWidth(used: number | undefined, limit: number | null | undefined): string {

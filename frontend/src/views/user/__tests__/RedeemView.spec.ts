@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { flushPromises, mount } from '@vue/test-utils'
+import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import RedeemView from '../RedeemView.vue'
 
 const { redeem, getHistory, refreshUser, fetchActiveSubscriptions, showError, showWarning, showSuccess } = vi.hoisted(() => ({
@@ -30,14 +30,18 @@ vi.mock('vue-i18n', async () => {
   return { ...actual, useI18n: () => ({ t: (key: string) => key }) }
 })
 
-async function submitCode() {
-  const wrapper = mount(RedeemView, {
-    global: { stubs: { AppLayout: { template: '<div><slot /></div>' }, Icon: true } },
-  })
-  await flushPromises()
-  await wrapper.get('input#code').setValue(' REDEEM-CODE ')
+async function enterCode(wrapper: VueWrapper, code: string) {
+  await wrapper.get('input#code').setValue(code)
   await wrapper.get('form').trigger('submit')
   await flushPromises()
+}
+
+async function submitCode() {
+  const wrapper = mount(RedeemView, {
+    global: { stubs: { AppLayout: { template: '<div><slot /></div>' }, Icon: true, transition: true } },
+  })
+  await flushPromises()
+  await enterCode(wrapper, ' REDEEM-CODE ')
   return wrapper
 }
 
@@ -68,7 +72,6 @@ describe('RedeemView refresh after redemption', () => {
       expect(redeem).toHaveBeenCalledWith('REDEEM-CODE')
       expect(showError).not.toHaveBeenCalled()
       expect(showWarning).toHaveBeenCalledWith('redeem.userRefreshFailed')
-      expect(showSuccess).toHaveBeenCalledWith('redeem.codeRedeemSuccess')
       expect(wrapper.text()).toContain('redeem.redeemSuccess')
       expect(wrapper.text()).not.toContain('redeem.failedToRedeem')
       expect((wrapper.get('input#code').element as HTMLInputElement).value).toBe('')
@@ -223,7 +226,7 @@ describe('RedeemView refresh after redemption', () => {
     expect(refreshUser).toHaveBeenCalledOnce()
     expect(showWarning).not.toHaveBeenCalled()
     expect(showError).not.toHaveBeenCalled()
-    expect(showSuccess).toHaveBeenCalledWith('redeem.codeRedeemSuccess')
+    expect(wrapper.text()).toContain('redeem.redeemSuccess')
     expect((wrapper.get('input#code').element as HTMLInputElement).value).toBe('')
     wrapper.unmount()
   })
@@ -235,8 +238,49 @@ describe('RedeemView refresh after redemption', () => {
 
     expect(showWarning).toHaveBeenCalledWith('redeem.subscriptionRefreshFailed')
     expect(showError).not.toHaveBeenCalled()
-    expect(showSuccess).toHaveBeenCalledWith('redeem.codeRedeemSuccess')
+    expect(wrapper.text()).toContain('redeem.redeemSuccess')
     expect(getHistory).toHaveBeenCalledTimes(2)
+    wrapper.unmount()
+  })
+
+  it.each([false, true])('replaces the preceding result after a second submission (first succeeds: %s)', async (firstSucceeds) => {
+    const success = { type: 'concurrency', value: 2, message: 'Code applied' }
+    const failure = { response: { data: { detail: 'Invalid code' } } }
+    if (firstSucceeds) {
+      redeem.mockResolvedValueOnce(success).mockRejectedValueOnce(failure)
+    } else {
+      redeem.mockRejectedValueOnce(failure).mockResolvedValueOnce(success)
+    }
+
+    const wrapper = await submitCode()
+    expect(wrapper.text()).toContain(firstSucceeds ? 'redeem.concurrencyIncreased' : 'Invalid code')
+    await enterCode(wrapper, 'NEXT-CODE')
+    const text = wrapper.text()
+    if (firstSucceeds) {
+      expect(text).toContain('redeem.redeemFailed')
+      expect(text).toContain('Invalid code')
+      expect(text).not.toContain('redeem.redeemSuccess')
+    } else {
+      expect(text).toContain('redeem.redeemSuccess')
+      expect(text).toContain('redeem.concurrencyIncreased')
+      expect(text).not.toContain('Invalid code')
+      expect(text).not.toContain('redeem.redeemFailed')
+    }
+    expect(showSuccess).not.toHaveBeenCalled()
+    expect(showError).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
+  it('keeps the success card and reports a separate history error when history refresh fails', async () => {
+    getHistory.mockResolvedValueOnce({ total: 1, items: [{
+      id: 1, code: 'PREVIOUS-CODE', type: 'balance', value: 5, used_at: '2026-03-08T00:00:00Z',
+    }] }).mockRejectedValueOnce(new Error('Network Error'))
+    const wrapper = await submitCode()
+
+    expect(wrapper.text()).toContain('redeem.redeemSuccess')
+    expect(wrapper.text()).toContain('PREVIOUS...')
+    expect(showError).toHaveBeenCalledWith('redeem.historyLoadFailed')
+    expect(showSuccess).not.toHaveBeenCalled()
     wrapper.unmount()
   })
 
@@ -244,7 +288,8 @@ describe('RedeemView refresh after redemption', () => {
     redeem.mockRejectedValue({ response: { data: { detail: 'Invalid code' } } })
     const wrapper = await submitCode()
 
-    expect(showError).toHaveBeenCalledWith('redeem.redeemFailed')
+    expect(showError).not.toHaveBeenCalled()
+    expect(wrapper.text()).toContain('redeem.redeemFailed')
     expect(wrapper.text()).toContain('Invalid code')
     expect(wrapper.text()).not.toContain('redeem.redeemSuccess')
     expect((wrapper.get('input#code').element as HTMLInputElement).value).toBe(' REDEEM-CODE ')

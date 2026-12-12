@@ -105,6 +105,7 @@ export default {
         secretAccessKey: 'Secret Access Key',
         secretConfigured: 'Already configured, leave empty to keep',
         forcePathStyle: 'Force Path Style',
+        forcePathStyleHint: 'Path-style addressing puts the bucket name in the URL path, as in https://s3.example.com/bucket/object.',
         testConnection: 'Test Connection',
         testSuccess: 'S3 connection test successful',
         testFailed: 'S3 connection test failed',

@@ -78,10 +78,11 @@
         </div>
       </div>
 
-      <!-- Success Message -->
-      <transition name="fade">
+      <!-- Redemption result -->
+      <transition name="fade" mode="out-in">
         <div
           v-if="redeemResult"
+          role="status"
           class="card border-emerald-200 bg-emerald-50 dark:border-emerald-800/50 dark:bg-emerald-900/20"
         >
           <div class="p-6">
@@ -101,7 +102,7 @@
                       {{ t('redeem.added') }}: {{ formatAmount(redeemResult.value) }}
                     </p>
                     <p v-else-if="redeemResult.type === 'concurrency'" class="font-medium">
-                      {{ t('redeem.added') }}: {{ formatRequests(redeemResult.value, '', 'redeem.concurrentRequests') }}
+                      {{ t('redeem.concurrencyIncreased', { value: formatNumberLocaleString(redeemResult.value) }) }}
                     </p>
                     <p v-else-if="redeemResult.type === 'subscription'" class="font-medium">
                       {{ t('redeem.subscriptionAssigned') }}
@@ -124,12 +125,9 @@
             </div>
           </div>
         </div>
-      </transition>
-
-      <!-- Error Message -->
-      <transition name="fade">
         <div
-          v-if="errorMessage"
+          v-else-if="errorMessage"
+          role="alert"
           class="card border-red-200 bg-red-50 dark:border-red-800/50 dark:bg-red-900/20"
         >
           <div class="p-6">
@@ -444,8 +442,8 @@ const formatAmount = (value: number) => {
   return formatCurrency(value, 'USD', { fractionDigits: abs > 0 && abs < 0.01 ? 8 : 2, locale })
 }
 
-const formatRequests = (count: number, sign = '', key = 'redeem.requests') =>
-  t(key, { value: sign + formatNumberLocaleString(count) }, Math.abs(count))
+const formatRequests = (count: number, sign = '') =>
+  t('redeem.requests', { value: sign + formatNumberLocaleString(count) }, Math.abs(count))
 
 const formatDays = (days: number, key = 'redeem.days') =>
   t(key, { days: formatNumberLocaleString(days) }, Math.abs(days))
@@ -528,13 +526,8 @@ const handleRedeem = async () => {
 
     // Refresh history
     await fetchHistory()
-
-    // Show success toast
-    appStore.showSuccess(t('redeem.codeRedeemSuccess'))
   } catch (error) {
     errorMessage.value = extractApiErrorMessage(error, t('redeem.failedToRedeem'))
-
-    appStore.showError(t('redeem.redeemFailed'))
   } finally {
     submitting.value = false
   }

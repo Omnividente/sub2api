@@ -3526,6 +3526,9 @@
             <p v-if="openAIWSModeHintKey" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
               {{ t(openAIWSModeHintKey) }}
             </p>
+            <p v-if="openaiPassthroughEnabled" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+              {{ t('admin.accounts.openai.responsesWebsocketsV2PassthroughHint') }}
+            </p>
           </div>
           <div class="w-full min-w-0 sm:w-64">
             <Select v-model="openaiResponsesWebSocketV2Mode" :options="openAIWSModeOptions" :aria-label="t('admin.accounts.openai.wsMode')" />

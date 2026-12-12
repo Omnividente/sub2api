@@ -105,6 +105,7 @@ export default {
         secretAccessKey: 'Secret Access Key',
         secretConfigured: '已配置，留空保持不变',
         forcePathStyle: '强制路径风格',
+        forcePathStyleHint: '使用路径样式时，存储桶名称在 URL 路径中，例如 https://s3.example.com/bucket/object。',
         testConnection: '测试连接',
         testSuccess: 'S3 连接测试成功',
         testFailed: 'S3 连接测试失败',

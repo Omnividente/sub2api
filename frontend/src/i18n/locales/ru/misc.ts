@@ -158,12 +158,12 @@ export default {
       },
       "groupPlatform": {
         "title": "🤖 2. Выберите платформу",
-        "description": "<div style=\"line-height: 1.7;\"><p style=\"margin-bottom: 12px;\">Выберите AI-платформу, которую поддерживает эта группа.</p><div style=\"padding: 8px 12px; background: #eff6ff; border-left: 3px solid #3b82f6; border-radius: 4px; font-size: 13px; margin-bottom: 12px;\"><b>📌 Справка по платформам:</b><ul style=\"margin: 8px 0 0 16px;\"><li><b>Anthropic</b> — модели Claude</li><li><b>OpenAI</b> — модели GPT</li><li><b>Google</b> — модели Gemini</li></ul></div><p style=\"font-size: 13px; color: #6b7280;\">У одной группы может быть только одна платформа</p></div>",
+        "description": "<div style=\"line-height: 1.7;\"><p>Обычная группа работает с одной платформой. Составная объединяет несколько платформ и доступна в полном режиме.</p><p>Выберите платформу в списке. Например, Anthropic для моделей Claude, OpenAI для GPT или Google для Gemini.</p></div>",
         "nextBtn": "Далее"
       },
       "groupMultiplier": {
         "title": "💰 3. Коэффициент тарификации",
-        "description": "<div style=\"line-height: 1.7;\"><p style=\"margin-bottom: 12px;\">Задайте коэффициент биллинга, чтобы управлять списаниями с пользователей.</p><div style=\"padding: 8px 12px; background: #fef3c7; border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 13px; margin-bottom: 12px;\"><b>⚙️ Правила биллинга:</b><ul style=\"margin: 8px 0 0 16px;\"><li><b>1.0</b> — исходная цена (себестоимость)</li><li><b>1.5</b> — пользователь расходует $1, списывается $1.5</li><li><b>2.0</b> — пользователь расходует $1, списывается $2</li><li><b>0.8</b> — режим субсидии (убыточный)</li></ul></div><p style=\"font-size: 13px; color: #6b7280;\">Для тестовой группы рекомендуем установить 1.0</p></div>",
+        "description": "<div style=\"line-height: 1.7;\"><p>Коэффициент группы влияет на сумму списания с пользователя. Расход по аккаунту провайдера рассчитывается отдельно.</p><p>При прочих равных запрос с базовой ценой 1 $ обойдётся пользователю в 1,50 $ с коэффициентом 1,5 и в 0,80 $ с коэффициентом 0,8.</p><p>Для тестовой группы укажите 1 в поле коэффициента.</p></div>",
         "nextBtn": "Далее"
       },
       "groupExclusive": {
@@ -173,7 +173,7 @@ export default {
       },
       "groupSubmit": {
         "title": "✅ Сохранить группу",
-        "description": "<div style=\"line-height: 1.7;\"><p style=\"margin-bottom: 12px;\">Проверьте настройки группы.</p><p style=\"padding: 8px 12px; background: #fef3c7; border-left: 3px solid #f59e0b; border-radius: 4px; font-size: 13px; margin-bottom: 12px;\"><b>⚠️ Примечание:</b> после создания тип платформы изменить нельзя. Остальные настройки можно менять в любое время.</p><p style=\"padding: 8px 12px; background: #f0fdf4; border-left: 3px solid #10b981; border-radius: 4px; font-size: 13px;\"><b>📌 Следующий шаг:</b> добавьте в группу аккаунты провайдеров.</p><p style=\"margin-top: 12px; color: #10b981; font-weight: 600;\">👉 Нажмите кнопку «Создать»</p></div>"
+        "description": "<div style=\"line-height: 1.7;\"><p>Проверьте настройки группы. После создания платформу и способ оплаты изменить нельзя. Остальные доступные настройки можно изменить позднее.</p><p>Нажмите «Создать», затем добавьте в группу аккаунты провайдеров.</p></div>",
       },
       "accountManage": {
         "title": "🔗 Шаг 2: Добавление аккаунта",

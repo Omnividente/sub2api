@@ -74,7 +74,7 @@ export function formatNumber(num: number | null | undefined): string {
 export function formatCurrency(
   amount: number | null | undefined,
   currency: string = 'USD',
-  options?: { fractionDigits?: number; locale?: string }
+  options?: { fractionDigits?: number; minimumFractionDigits?: number; locale?: string }
 ): string {
   const locale = getDisplayLocale(options?.locale)
   if (amount == null && locale !== 'ru-RU') return '$0.00'
@@ -86,7 +86,7 @@ export function formatCurrency(
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: currency,
-    minimumFractionDigits: fractionDigits,
+    minimumFractionDigits: options?.minimumFractionDigits ?? fractionDigits,
     maximumFractionDigits: fractionDigits
   }).format(value)
 }
