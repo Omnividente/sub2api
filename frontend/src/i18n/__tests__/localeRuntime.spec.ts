@@ -55,6 +55,21 @@ describe('locale selection', () => {
 })
 
 describe('Russian count forms', () => {
+  it('inflects account counts in groups, proxies and the group selector', async () => {
+    localStorage.setItem(localeKey, 'ru')
+    const { i18n, initI18n } = await import('../index')
+    await initI18n()
+    const forms = [
+      [0, 'аккаунтов'], [1, 'аккаунт'], [2, 'аккаунта'], [5, 'аккаунтов'],
+      [11, 'аккаунтов'], [14, 'аккаунтов'], [21, 'аккаунт'], [22, 'аккаунта'], [25, 'аккаунтов']
+    ] as const
+    for (const [count, unit] of forms) {
+      expect(i18n.global.t('admin.groups.accountsUnit', count)).toBe(unit)
+      expect(i18n.global.t('admin.groups.accountsCount', { count })).toBe(`${count} ${unit}`)
+      expect(i18n.global.t('admin.groups.rateAndAccounts', { rate: 1.5, count }))
+        .toBe(`множитель 1.5x · ${count} ${unit}`)
+    }
+  })
   it.each([
     [0, '0 моделей'], [1, '1 модель'], [2, '2 модели'], [4, '4 модели'],
     [5, '5 моделей'], [11, '11 моделей'], [21, '21 модель'],

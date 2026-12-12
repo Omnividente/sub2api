@@ -289,7 +289,7 @@
                 >
                 <span
                   class="ml-1 inline-flex items-center rounded bg-gray-100 px-1.5 py-0.5 font-medium text-gray-800 dark:bg-dark-600 dark:text-gray-300"
-                  >{{ t("admin.groups.accountsUnit") }}</span
+                  >{{ t("admin.groups.accountsUnit", row.active_account_count || 0) }}</span
                 >
               </div>
               <div v-if="row.rate_limited_account_count">
@@ -302,7 +302,7 @@
                 >
                 <span
                   class="ml-1 inline-flex items-center rounded bg-gray-100 px-1.5 py-0.5 font-medium text-gray-800 dark:bg-dark-600 dark:text-gray-300"
-                  >{{ t("admin.groups.accountsUnit") }}</span
+                  >{{ t("admin.groups.accountsUnit", row.rate_limited_account_count) }}</span
                 >
               </div>
               <div>
@@ -315,7 +315,7 @@
                 >
                 <span
                   class="ml-1 inline-flex items-center rounded bg-gray-100 px-1.5 py-0.5 font-medium text-gray-800 dark:bg-dark-600 dark:text-gray-300"
-                  >{{ t("admin.groups.accountsUnit") }}</span
+                  >{{ t("admin.groups.accountsUnit", row.account_count || 0) }}</span
                 >
               </div>
             </div>

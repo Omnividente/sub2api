@@ -891,9 +891,9 @@ export default {
     "accountsAvailable": "Доступно:",
     "accountsRateLimited": "Ограничено:",
     "accountsTotal": "Всего:",
-    "accountsUnit": "аккаунтов",
-    "rateAndAccounts": "множитель {rate}x · {count} аккаунтов",
-    "accountsCount": "{count} аккаунтов",
+    "accountsUnit": "аккаунт | аккаунта | аккаунтов",
+    "rateAndAccounts": "множитель {rate}x · {count} аккаунт | множитель {rate}x · {count} аккаунта | множитель {rate}x · {count} аккаунтов",
+    "accountsCount": "{count} аккаунт | {count} аккаунта | {count} аккаунтов",
     "rateLabel": "тариф",
     "accountFilters": {
       "title": "Ограничения для аккаунтов",
