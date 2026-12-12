@@ -39,7 +39,8 @@ vi.mock('vue-router', () => ({
   }),
 }))
 
-vi.mock('vue-i18n', () => ({
+vi.mock('vue-i18n', async (importOriginal) => ({
+  ...await importOriginal<typeof import('vue-i18n')>(),
   useI18n: () => ({
     t: (key: string) => key,
   }),
@@ -113,16 +114,19 @@ describe('OAuthCallbackView', () => {
     expect(wrapper.find('input[value="oauth-state"]').exists()).toBe(true)
   })
 
-  it('sends callback errors to toast instead of rendering inline red text', () => {
+  it('shows the provider explanation and a return action if the callback fails', async () => {
     routeState.query = {
-      error: 'oauth failed',
+      error: 'access_denied',
+      error_description: 'The provider denied the request',
     }
 
     const wrapper = mount(OAuthCallbackView)
 
-    expect(showErrorMock).toHaveBeenCalledWith('oauth failed')
-    expect(wrapper.text()).not.toContain('oauth failed')
-    expect(wrapper.find('.bg-red-50').exists()).toBe(false)
+    expect(wrapper.get('[role="alert"]').text()).toBe('The provider denied the request')
+    expect(wrapper.text()).toContain('auth.oauth.invalidCallbackTitle')
+    expect(wrapper.find('input[readonly]').exists()).toBe(false)
+    await wrapper.get('button').trigger('click')
+    expect(routerReplaceMock).toHaveBeenCalledWith('/login')
   })
 
   it('does not render manual copy fields for direct email oauth callback visits', async () => {

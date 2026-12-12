@@ -354,6 +354,18 @@
 
           <template #empty>
             <EmptyState
+              v-if="loadFailed"
+              :title="t('admin.proxies.failedToLoad')"
+              :action-text="t('common.refresh')"
+              @action="loadProxies"
+            />
+            <EmptyState
+              v-else-if="searchQuery.trim() || filters.protocol || filters.status"
+              :title="t('admin.proxies.noMatchingProxies')"
+              :description="t('admin.proxies.changeFilters')"
+            />
+            <EmptyState
+              v-else
               :title="t('admin.proxies.noProxiesYet')"
               :description="t('admin.proxies.createFirstProxy')"
               :action-text="t('admin.proxies.createProxy')"
@@ -1051,6 +1063,7 @@ const proxies = ref<Proxy[]>([])
 const visiblePasswordIds = reactive(new Set<number>())
 const copyMenuProxyId = ref<number | null>(null)
 const loading = ref(false)
+const loadFailed = ref(false)
 const searchQuery = ref('')
 const filters = reactive({
   protocol: '',
@@ -1214,13 +1227,15 @@ const loadProxies = async () => {
     if (currentAbortController.signal.aborted || abortController !== currentAbortController) {
       return
     }
+    loadFailed.value = false
     proxies.value = response.items
     pagination.total = response.total
     pagination.pages = response.pages
   } catch (error) {
-    if (isAbortError(error)) {
+    if (isAbortError(error) || abortController !== currentAbortController) {
       return
     }
+    loadFailed.value = true
     appStore.showError(t('admin.proxies.failedToLoad'))
     console.error('Error loading proxies:', error)
   } finally {

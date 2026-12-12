@@ -547,6 +547,8 @@ export default {
         }
       },
       usageWindow: {
+        windowHours: '{count} 小时',
+        windowDays: '{count} 天',
         statsTitle: '5小时窗口用量统计',
         statsTitleDaily: '每日用量统计',
         geminiProDaily: 'Pro',
@@ -817,6 +819,11 @@ export default {
           '默认关闭：/responses 上的 namespace 工具声明原样转发，这正是 ChatGPT Codex 后端期望的形态。仅当该 OAuth 账号指向不认识 namespace 的兼容上游时才开启——摊平会把工具改名为 namespace__tool，使按 functions.<命名空间>.<工具> 寻址的模型（如 gpt-5.6 多智能体）无法调用。压缩（compact）请求不受该开关影响，始终摊平。',
         longContextBilling: 'API 长上下文计费',
         longContextBillingDesc: '默认关闭。仅当该账号的上游会按模型阈值收取 OpenAI API 长上下文费率时开启。',
+        ignoreDefaultServiceTierDowngrade: '忽略上游 default 档位降级',
+        ignoreDefaultServiceTierDowngradeDesc:
+          '默认关闭。仅对自定义地址生效。若 Codex 中转始终回显 service_tier=default，开启后按出站 Fast / Ultrafast 档位计费。仍接受显式 flex 降级，不会升档。直连 OpenAI 官方 API 时始终按实际档位结算。',
+        ignoreDefaultServiceTierDowngradeCustomBaseUrlHint:
+          '检测到自定义 Base URL：如果该上游后端为第三方或自建 Codex 账号池，建议开启此开关，避免 Fast / Ultrafast 请求被降级按 Standard 计费。',
         responsesWebsocketsV2: 'Responses WebSocket v2',
         responsesWebsocketsV2Desc:
           '默认关闭。开启后可启用 responses_websockets_v2 协议能力（受网关全局开关与账号类型开关约束）。',
@@ -999,8 +1006,14 @@ export default {
       targetNoWildcard: '目标模型不能包含通配符 *',
       searchModels: '搜索模型...',
       noMatchingModels: '没有匹配的模型',
-      fillRelatedModels: '同步最新支持模型',
-      syncUpstreamModels: '同步上游支持的模型',
+      fillRelatedModels: '从目录添加模型',
+      fillRelatedModelsHint: '从 Sub2API 内置目录添加所选平台的模型。',
+      syncUpstreamModels: '添加上游服务模型',
+      syncUpstreamModelsHint: '服务器使用账号连接信息从上游服务获取模型列表。',
+      syncAntigravityUpstreamModelsHint: '服务器向上游服务请求模型，将新增模型映射到同名模型。',
+      durationSeconds: '{s} 秒',
+      durationMinutesSeconds: '{m} 分 {s} 秒',
+      durationMilliseconds: '{ms} 毫秒',
       syncUpstreamModelsLoading: '同步上游中...',
       syncUpstreamModelsSuccess: '已从上游同步 {count} 个新模型（上游共 {total} 个）',
       syncUpstreamModelsNoChanges: '上游 {count} 个模型均已在白名单中',
@@ -1235,9 +1248,12 @@ export default {
       autoResetCredit: {
 	    title: '自动使用重置卡',
 	    hint: '仅在实际用量达到阈值时使用最早到期的可用卡；默认关闭。无卡或失败时账号保持暂停。',
+	    condition5h: '按 5 小时用量阈值触发',
+	    condition7d: '按 7 天用量阈值触发',
+	    conditionRequired: '请至少选择一个自动重置的用量窗口。',
 	    threshold5h: '5h 自动用卡阈值(%)',
 	    threshold7d: '7d 自动用卡阈值(%)',
-	    thresholdHint: '两个窗口独立判断，任一达到自身阈值即触发。可填写 0.1–100，默认均为 100。',
+	    thresholdHint: '勾选的窗口独立判断，任一达到自身阈值即触发。可填写 0.1–100，默认均为 100。',
 	    thresholdInvalid: '自动使用重置卡阈值必须在 0.1% 到 100% 之间。'
 	  },
       // Quota control (Anthropic OAuth/SetupToken only)

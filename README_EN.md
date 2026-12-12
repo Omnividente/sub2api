@@ -1,6 +1,8 @@
 # Sub2API Russian localization
 
-Community distribution of Sub2API **0.2.28** with Russian localization **r2**. The prebuilt package targets Linux x86-64. [Download](https://github.com/Omnividente/sub2api/releases/latest) · [Russian installation and rollback guide](README_RU.md)
+The published release `ru-v0.2.28-r2` brings Russian localization to Sub2API **0.2.28**. The prebuilt package targets Linux x86-64. [Download](https://github.com/Omnividente/sub2api/releases/tag/ru-v0.2.28-r2) · [Russian installation and rollback guide](README_RU.md)
+
+`ru-v0.2.29-r3` is a local release candidate. Build instructions are in the [maintenance guide](MAINTAINING_RU.md#собрать-и-выпустить).
 
 Russian is available at sign-in, during first-time setup and in the dashboard. The browser remembers the selected language. The work includes regional formats, plural forms, accessible control names, translated errors and fixes for longer labels on narrow screens. User-provided content, responses from providers, legal documents and the server's default email templates can keep their original language.
 

@@ -11,10 +11,10 @@
           </div>
           <p class="text-sm font-medium text-primary-100">{{ t('redeem.currentBalance') }}</p>
           <p class="mt-2 text-4xl font-bold text-white">
-            ${{ user?.balance?.toFixed(2) || '0.00' }}
+            {{ formatAmount(user?.balance ?? 0) }}
           </p>
           <p class="mt-2 text-sm text-primary-100">
-            {{ t('redeem.concurrency') }}: {{ user?.concurrency || 0 }} {{ t('redeem.requests') }}
+            {{ t('redeem.concurrency') }}: {{ formatRequests(user?.concurrency ?? 0) }}
           </p>
         </div>
       </div>
@@ -78,10 +78,11 @@
         </div>
       </div>
 
-      <!-- Success Message -->
-      <transition name="fade">
+      <!-- Redemption result -->
+      <transition name="fade" mode="out-in">
         <div
           v-if="redeemResult"
+          role="status"
           class="card border-emerald-200 bg-emerald-50 dark:border-emerald-800/50 dark:bg-emerald-900/20"
         >
           <div class="p-6">
@@ -96,32 +97,26 @@
                   {{ t('redeem.redeemSuccess') }}
                 </h3>
                 <div class="mt-2 text-sm text-emerald-700 dark:text-emerald-400">
-                  <p>{{ redeemResult.message }}</p>
                   <div class="mt-3 space-y-1">
                     <p v-if="redeemResult.type === 'balance'" class="font-medium">
-                      {{ t('redeem.added') }}: ${{ redeemResult.value.toFixed(2) }}
+                      {{ t('redeem.added') }}: {{ formatAmount(redeemResult.value) }}
                     </p>
                     <p v-else-if="redeemResult.type === 'concurrency'" class="font-medium">
-                      {{ t('redeem.added') }}: {{ redeemResult.value }}
-                      {{ t('redeem.concurrentRequests') }}
+                      {{ t('redeem.concurrencyIncreased', { value: formatNumberLocaleString(redeemResult.value) }) }}
                     </p>
                     <p v-else-if="redeemResult.type === 'subscription'" class="font-medium">
                       {{ t('redeem.subscriptionAssigned') }}
-                      <span v-if="redeemResult.group_name"> - {{ redeemResult.group_name }}</span>
-                      <span v-if="redeemResult.validity_days">
-                        ({{
-                          t('redeem.subscriptionDays', { days: redeemResult.validity_days })
-                        }})</span
-                      >
+                      <span v-if="redeemResult.group?.name"> - {{ redeemResult.group.name }}</span>
+                      <span>({{ formatDays(redeemResult.validity_days || 30, 'redeem.subscriptionDays') }})</span>
                     </p>
                     <p v-if="redeemResult.new_balance !== undefined">
                       {{ t('redeem.newBalance') }}:
-                      <span class="font-semibold">${{ redeemResult.new_balance.toFixed(2) }}</span>
+                      <span class="font-semibold">{{ formatAmount(redeemResult.new_balance) }}</span>
                     </p>
                     <p v-if="redeemResult.new_concurrency !== undefined">
                       {{ t('redeem.newConcurrency') }}:
                       <span class="font-semibold"
-                        >{{ redeemResult.new_concurrency }} {{ t('redeem.requests') }}</span
+                        >{{ formatRequests(redeemResult.new_concurrency) }}</span
                       >
                     </p>
                   </div>
@@ -130,12 +125,9 @@
             </div>
           </div>
         </div>
-      </transition>
-
-      <!-- Error Message -->
-      <transition name="fade">
         <div
-          v-if="errorMessage"
+          v-else-if="errorMessage"
+          role="alert"
           class="card border-red-200 bg-red-50 dark:border-red-800/50 dark:bg-red-900/20"
         >
           <div class="p-6">
@@ -324,6 +316,13 @@
             </div>
           </div>
 
+          <div v-else-if="historyLoadFailed" class="py-8 text-center text-sm text-gray-500 dark:text-dark-400">
+            <p role="alert">{{ t('redeem.historyLoadFailed') }}</p>
+            <button type="button" class="btn btn-secondary mt-4" @click="fetchHistory(historyPage)">
+              {{ t('common.refresh') }}
+            </button>
+          </div>
+
           <!-- Empty State -->
           <div v-else class="empty-state py-8">
             <div
@@ -336,7 +335,7 @@
             </p>
           </div>
           <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-            <span>{{ t('common.total') }}: {{ historyTotal }} {{ t('pagination.results') }}</span>
+            <span v-if="!historyLoadFailed || history.length">{{ t('common.total') }}: {{ formatNumberLocaleString(historyTotal) }}</span>
             <label>
               {{ t('pagination.perPage') }}
               <select
@@ -368,14 +367,15 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { extractLocalizedApiErrorMessage } from '@/utils/apiError'
+import { extractApiErrorMessage } from '@/utils/apiError'
 import { useAuthStore } from '@/stores/auth'
 import { useAppStore } from '@/stores/app'
 import { useSubscriptionStore } from '@/stores/subscriptions'
 import { redeemAPI, authAPI, type RedeemHistoryItem } from '@/api'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import Icon from '@/components/icons/Icon.vue'
-import { formatDateTime } from '@/utils/format'
+import { getLocale } from '@/i18n'
+import { formatCurrency, formatDateTime, formatNumberLocaleString } from '@/utils/format'
 
 const { t } = useI18n()
 const authStore = useAuthStore()
@@ -387,12 +387,11 @@ const user = computed(() => authStore.user)
 const redeemCode = ref('')
 const submitting = ref(false)
 const redeemResult = ref<{
-  message: string
   type: string
   value: number
   new_balance?: number
   new_concurrency?: number
-  group_name?: string
+  group?: { name: string }
   validity_days?: number
 } | null>(null)
 const errorMessage = ref('')
@@ -400,6 +399,7 @@ const errorMessage = ref('')
 // History data
 const history = ref<RedeemHistoryItem[]>([])
 const loadingHistory = ref(false)
+const historyLoadFailed = ref(false)
 const historyPage = ref(1)
 const historyPageSize = ref(20)
 const historyTotal = ref(0)
@@ -435,18 +435,32 @@ const getHistoryItemTitle = (item: RedeemHistoryItem) => {
   return t('common.unknown')
 }
 
+const formatAmount = (value: number) => {
+  const locale = getLocale()
+  if (locale !== 'ru') return '$' + value.toFixed(2)
+  const abs = Math.abs(value)
+  return formatCurrency(value, 'USD', { fractionDigits: abs > 0 && abs < 0.01 ? 8 : 2, locale })
+}
+
+const formatRequests = (count: number, sign = '') =>
+  t('redeem.requests', { value: sign + formatNumberLocaleString(count) }, Math.abs(count))
+
+const formatDays = (days: number, key = 'redeem.days') =>
+  t(key, { days: formatNumberLocaleString(days) }, Math.abs(days))
+
 const formatHistoryValue = (item: RedeemHistoryItem) => {
   if (isBalanceType(item.type)) {
     const sign = item.value >= 0 ? '+' : ''
-    return `${sign}$${item.value.toFixed(2)}`
+    return sign + formatAmount(item.value)
   } else if (isSubscriptionType(item.type)) {
     // 订阅类型显示有效天数和分组名称
-    const days = item.validity_days || Math.round(item.value)
+    const days = item.validity_days === 0 ? 30 : (item.validity_days ?? Math.round(item.value))
     const groupName = item.group?.name || ''
-    return groupName ? `${days}${t('redeem.days')} - ${groupName}` : `${days}${t('redeem.days')}`
+    const duration = formatDays(days)
+    return groupName ? `${duration} - ${groupName}` : duration
   } else {
     const sign = item.value >= 0 ? '+' : ''
-    return `${sign}${item.value} ${t('redeem.requests')}`
+    return formatRequests(item.value, sign)
   }
 }
 
@@ -454,6 +468,7 @@ const fetchHistory = async (page = 1) => {
   const request = ++historyRequest
   const pageSize = historyPageSize.value
   loadingHistory.value = true
+  historyLoadFailed.value = false
   try {
     const result = await redeemAPI.getHistory(page, pageSize)
     if (request !== historyRequest) return
@@ -464,8 +479,9 @@ const fetchHistory = async (page = 1) => {
     loadedHistoryPageSize = pageSize
   } catch (error) {
     if (request !== historyRequest) return
+    historyLoadFailed.value = true
     historyPageSize.value = loadedHistoryPageSize
-    appStore.showError(t('redeem.historyLoadFailed'))
+    if (history.value.length > 0) appStore.showError(t('redeem.historyLoadFailed'))
     console.error('Failed to fetch history:', error)
   } finally {
     if (request === historyRequest) loadingHistory.value = false
@@ -510,13 +526,8 @@ const handleRedeem = async () => {
 
     // Refresh history
     await fetchHistory()
-
-    // Show success toast
-    appStore.showSuccess(t('redeem.codeRedeemSuccess'))
-  } catch (error: any) {
-    errorMessage.value = extractLocalizedApiErrorMessage(error) || error.response?.data?.detail || t('redeem.failedToRedeem')
-
-    appStore.showError(t('redeem.redeemFailed'))
+  } catch (error) {
+    errorMessage.value = extractApiErrorMessage(error, t('redeem.failedToRedeem'))
   } finally {
     submitting.value = false
   }

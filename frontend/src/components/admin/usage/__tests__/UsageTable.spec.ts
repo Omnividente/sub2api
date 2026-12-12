@@ -53,7 +53,6 @@ const messages: Record<string, string> = {
   'usage.original': 'Original',
   'usage.userBilled': 'User billed',
   'usage.accountBilled': 'Account billed',
-  'usage.imageUnit': ' images',
   'usage.imageCount': 'Image count',
   'usage.imageBillingSize': 'Billing size',
   'usage.imageInputSize': 'Input size',
@@ -95,7 +94,9 @@ vi.mock('vue-i18n', async () => {
     useI18n: () => ({
       locale: { value: locale },
 
-      t: (key: string) => localizedMessages[locale][key] ?? messages[key] ?? key,
+      t: (key: string, values?: { count?: string }) => key === 'usage.imageQuantity'
+        ? `${values?.count} ${values?.count === '1' ? 'image' : 'images'}`
+        : localizedMessages[locale][key] ?? messages[key] ?? key,
     }),
   }
 })
@@ -289,6 +290,24 @@ describe('admin UsageTable tooltip', () => {
     expect(requestBadges[1].text()).toBe('Sync')
     expect(wrapper.findAll('[data-testid="native-compaction-badge"]')).toHaveLength(1)
     expect(wrapper.get('[data-testid="native-compaction-badge"]').text()).toBe('Compaction')
+  })
+
+  it('exposes and dismisses cost details from the keyboard', async () => {
+    const wrapper = mount(UsageTable, {
+      props: { data: [baseImageRow], loading: false, columns: [] },
+      global: { stubs: { DataTable: DataTableStub, EmptyState: true, Icon: true, Teleport: true } },
+    })
+    try {
+      const trigger = wrapper.get('button[aria-label="Cost Breakdown"]')
+      await trigger.trigger('focus')
+      const tooltip = wrapper.get('[role="tooltip"]')
+      expect(trigger.attributes('aria-describedby')).toBe(tooltip.attributes('id'))
+      expect(tooltip.text()).toContain('Image count')
+      await trigger.trigger('keydown', { key: 'Escape' })
+      expect(wrapper.find('[role="tooltip"]').exists()).toBe(false)
+    } finally {
+      wrapper.unmount()
+    }
   })
 
   it.each([

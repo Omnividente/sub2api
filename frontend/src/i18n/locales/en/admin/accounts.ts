@@ -688,6 +688,11 @@ export default {
         longContextBilling: 'API long-context pricing',
         longContextBillingDesc:
           'Disabled by default. Enable only when this account\'s upstream charges OpenAI API long-context rates above the model threshold.',
+        ignoreDefaultServiceTierDowngrade: 'Ignore upstream default service tier downgrade',
+        ignoreDefaultServiceTierDowngradeDesc:
+          'Off by default. Only applies to custom URLs. For Codex relays that always return service_tier=default, retain outbound Fast / Ultrafast billing. Explicit flex downgrades and no-promotion rules still apply. Direct OpenAI API requests always honor actual downgrades.',
+        ignoreDefaultServiceTierDowngradeCustomBaseUrlHint:
+          'Custom Base URL detected: if this upstream is backed by a self-hosted or third-party Codex pool, enable this option to prevent Fast / Ultrafast requests from being billed as Standard.',
         responsesWebsocketsV2: 'Responses WebSocket v2',
         responsesWebsocketsV2Desc:
           'Disabled by default. Enable to allow responses_websockets_v2 capability (still gated by global and account-type switches).',
@@ -881,8 +886,14 @@ export default {
       targetNoWildcard: 'Target model cannot contain wildcard *',
       searchModels: 'Search models...',
       noMatchingModels: 'No matching models',
-      fillRelatedModels: 'Sync latest supported models',
-      syncUpstreamModels: 'Sync upstream supported models',
+      fillRelatedModels: 'Add models from catalog',
+      fillRelatedModelsHint: 'Add models for the selected platform from the built-in Sub2API catalog.',
+      syncUpstreamModels: 'Add provider models',
+      syncUpstreamModelsHint: 'The server asks the provider for models using the account connection details.',
+      syncAntigravityUpstreamModelsHint: 'The server asks the provider for models and adds new models as mappings to the same name.',
+      durationSeconds: '{s}s',
+      durationMinutesSeconds: '{m}m {s}s',
+      durationMilliseconds: '{ms}ms',
       syncUpstreamModelsLoading: 'Syncing upstream...',
       syncUpstreamModelsSuccess: 'Synced {count} new model(s) from upstream ({total} upstream total)',
       syncUpstreamModelsNoChanges: 'All {count} upstream model(s) are already in the whitelist',
@@ -1122,9 +1133,12 @@ export default {
       autoResetCredit: {
 	    title: 'Automatically use reset credits',
 	    hint: 'Uses the earliest-expiring available credit only when actual usage reaches a threshold. Off by default; the account remains paused if no credit is available or reset fails.',
+	    condition5h: 'Use the 5-hour usage threshold',
+	    condition7d: 'Use the 7-day usage threshold',
+	    conditionRequired: 'Select at least one usage period for automatic reset.',
 	    threshold5h: '5h auto-reset threshold (%)',
 	    threshold7d: '7d auto-reset threshold (%)',
-	    thresholdHint: 'Each window is evaluated independently. Enter 0.1–100; both default to 100.',
+	    thresholdHint: 'A reset is triggered when usage in any selected window reaches its threshold. Enter 0.1–100%; both thresholds default to 100%.',
 	    thresholdInvalid: 'Automatic reset-credit thresholds must be between 0.1% and 100%.'
 	  },
       // Quota control (Anthropic OAuth/SetupToken only)
@@ -1773,6 +1787,8 @@ export default {
         noData: 'No usage data available for this account'
       },
       usageWindow: {
+        windowHours: '{count}h',
+        windowDays: '{count}d',
         statsTitle: '5-Hour Window Usage Statistics',
         statsTitleDaily: 'Daily Usage Statistics',
         geminiProDaily: 'Pro',

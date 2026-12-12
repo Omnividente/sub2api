@@ -67,6 +67,50 @@ describe('SupportedModelChip', () => {
     }
   )
 
+  it('shows the price per image independently of the image token prices', async () => {
+    const wrapper = mount(SupportedModelChip, {
+      attachTo: document.body,
+      props: {
+        model: {
+          name: 'image-test',
+          platform: '',
+          pricing: {
+            billing_mode: 'image',
+            input_price: null,
+            output_price: null,
+            cache_write_price: null,
+            cache_read_price: null,
+            image_input_price: 0.000003,
+            image_output_price: 0.000007,
+            per_request_price: 0,
+            intervals: [
+              { tier_label: '2K', min_tokens: 0, max_tokens: null, input_price: null, output_price: null, cache_write_price: null, cache_read_price: null, per_request_price: 0.15 }
+            ]
+          }
+        }
+      }
+    })
+    try {
+      await wrapper.find('[tabindex="0"]').trigger('mouseenter')
+      await nextTick()
+      const tooltip = document.body.querySelector('[role="tooltip"]')
+      expect(tooltip?.textContent).toContain('$0 availableChannels.pricing.unitPerImage')
+      expect(tooltip?.textContent).toContain('$0.15 availableChannels.pricing.unitPerImage')
+
+      const model = wrapper.props('model')
+      await wrapper.setProps({ model: { ...model, pricing: { ...model.pricing!, per_request_price: null } } })
+      expect(tooltip?.textContent).not.toContain('availableChannels.pricing.imagePrice')
+      expect(tooltip?.textContent).toContain('$0.15 availableChannels.pricing.unitPerImage')
+
+      await wrapper.setProps({ model: { ...model, pricing: { ...model.pricing!, billing_mode: 'token', intervals: [] } } })
+      expect(tooltip?.textContent).toContain('$3 availableChannels.pricing.unitPerMillion')
+      expect(tooltip?.textContent).toContain('$7 availableChannels.pricing.unitPerMillion')
+      expect(tooltip?.textContent).not.toContain('availableChannels.pricing.unitPerImage')
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('仅配置区间倍率时按基础价展示 token 档位', async () => {
     const wrapper = mount(SupportedModelChip, {
       attachTo: document.body,

@@ -20,6 +20,7 @@ interface ApiErrorLike {
       message?: string
       code?: number | string
       reason?: string
+      metadata?: Record<string, unknown>
     }
   }
 }
@@ -65,12 +66,36 @@ const existingErrorKeys: Record<string, string> = {
   REFRESH_TOKEN_EXPIRED: 'auth.reloginRequired',
 }
 
+const accountValidationReasons: Record<string, true> = {
+  OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_INVALID: true,
+  OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_ACCOUNT_INVALID: true,
+  OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED: true,
+  OPENAI_BULK_TARGET_INVALID: true,
+  OPENAI_AUTO_RESET_CREDIT_CONDITION_INVALID: true,
+  OPENAI_AUTO_RESET_CREDIT_CONDITION_REQUIRED: true,
+}
+
 /** Localize a known error for display without changing the original error. */
 export function extractLocalizedApiErrorMessage(err: unknown): string | undefined {
-  if (getLocale() !== 'ru' || !err || typeof err !== 'object') return undefined
+  if (!err || typeof err !== 'object') return undefined
 
   const error = err as ApiErrorLike
   const reason = error.reason ?? error.response?.data?.reason
+  const locale = getLocale()
+  if (typeof reason === 'string' && Object.prototype.hasOwnProperty.call(accountValidationReasons, reason)) {
+    const key = `errors.api.${reason}`
+    if (!i18n.global.te(key, locale)) return undefined
+    if (reason === 'OPENAI_BULK_TARGET_INVALID') {
+      const accountID = (error.metadata ?? error.response?.data?.metadata)?.account_id
+      const detail = error.response?.data?.message || error.response?.data?.detail || error.message
+      if (typeof accountID !== 'string' || !accountID) return detail || reason
+      const summary = i18n.global.t(key, { account_id: accountID })
+      return detail ? `${summary}\n${detail}` : summary
+    }
+    return i18n.global.t(key)
+  }
+  if (locale !== 'ru') return undefined
+
   let key: string
   if (typeof reason === 'string' && reason) {
     key = Object.prototype.hasOwnProperty.call(existingErrorKeys, reason)
@@ -183,12 +208,11 @@ export function extractApiErrorMessage(
   // Plain object from API client interceptor (most common case)
   if (typeof err === 'object' && err !== null) {
     const e = err as ApiErrorLike
-    // Interceptor shape: { message, error }
-    if (e.message) return e.message
-    if (e.error) return e.error
-    // Legacy axios shape: { response.data.detail }
+    // Prefer the API explanation to a transport-layer error message.
     if (e.response?.data?.detail) return e.response.data.detail
     if (e.response?.data?.message) return e.response.data.message
+    if (e.message) return e.message
+    if (e.error) return e.error
   }
 
   // Standard Error

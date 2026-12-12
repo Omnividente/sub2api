@@ -28,7 +28,7 @@
             :api-base-url="publicSettings?.api_base_url || ''"
             :custom-endpoints="publicSettings?.custom_endpoints || []"
           />
-          <div v-if="selectedIds.length" class="flex flex-wrap items-center gap-3 text-sm">
+          <div v-if="!loadFailed && selectedIds.length" class="flex flex-wrap items-center gap-3 text-sm">
             <span class="text-gray-600 dark:text-gray-300">
               {{ t('keys.bulkEdit.selectedCount', { count: selectedIds.length }) }}
             </span>
@@ -97,7 +97,9 @@
       </template>
 
       <template #table>
+        <p v-if="loadFailed" role="alert" class="card p-6 text-center">{{ t('keys.failedToLoad') }}</p>
         <DataTable
+          v-else
           :columns="columns"
           :data="apiKeys"
           :loading="loading"
@@ -455,6 +457,11 @@
 
           <template #empty>
             <EmptyState
+              v-if="filterSearch || filterStatus || filterGroupId !== ''"
+              :title="t('empty.noData')"
+            />
+            <EmptyState
+              v-else
               :title="t('keys.noKeysYet')"
               :description="t('keys.createFirstKey')"
               :action-text="t('keys.createKey')"
@@ -466,7 +473,7 @@
 
       <template #pagination>
         <Pagination
-          v-if="pagination.total > 0"
+          v-if="!loadFailed && pagination.total > 0"
           :page="pagination.page"
           :total="pagination.total"
           :page-size="pagination.page_size"
@@ -1060,7 +1067,7 @@
     <ConfirmDialog
       :show="showResetQuotaDialog"
       :title="t('keys.resetQuotaTitle')"
-      :message="t('keys.resetQuotaConfirmMessage', { name: selectedKey?.name, used: selectedKey?.quota_used?.toFixed(4) })"
+      :message="t('keys.resetQuotaConfirmMessage', { name: selectedKey?.name, used: formatKeyCost(selectedKey?.quota_used, 4) })"
       :confirm-text="t('keys.reset')"
       :cancel-text="t('common.cancel')"
       :danger="true"
@@ -1201,7 +1208,7 @@
 </template>
 
 <script setup lang="ts">
-import { extractLocalizedApiErrorMessage } from '@/utils/apiError'
+import { extractApiErrorMessage } from '@/utils/apiError'
 	import { ref, reactive, computed, watch, onMounted, onUnmounted, type ComponentPublicInstance } from 'vue'
 	import { useI18n } from 'vue-i18n'
 	import { useAppStore } from '@/stores/app'
@@ -1230,6 +1237,7 @@ import BulkEditKeysModal from '@/components/keys/BulkEditKeysModal.vue'
 import type { Column } from '@/components/common/types'
 import type { BatchApiKeyUsageStats } from '@/api/usage'
 import { formatCurrency, formatDateTime } from '@/utils/format'
+import { getRemainingDurationParts } from '@/utils/subscriptionQuota'
 import { maskApiKey } from '@/utils/maskApiKey'
 import PlatformIcon from '@/components/common/PlatformIcon.vue'
 import { platformBadgeLightClass } from '@/utils/platformColors'
@@ -1240,10 +1248,13 @@ import {
   type CcSwitchClientType
 } from '@/utils/ccswitchImport'
 
-// Helper to format date for datetime-local input
-const formatKeyCost = (amount: number | null | undefined, fractionDigits: number) => locale.value === 'ru'
-  ? formatCurrency(amount ?? 0, 'USD', { fractionDigits })
-  : `$${(amount ?? 0).toFixed(fractionDigits)}`
+const formatKeyCost = (amount: number | null | undefined, fractionDigits: number) => {
+  const value = amount ?? 0
+  if (locale.value !== 'ru') return `$${value.toFixed(fractionDigits)}`
+  const abs = Math.abs(value)
+  const digits = abs > 0 && abs < 0.01 ? 8 : fractionDigits
+  return formatCurrency(value, 'USD', { fractionDigits: digits, locale: locale.value })
+}
 
 const formatDateTimeLocal = (isoDate: string): string => {
   const date = new Date(isoDate)
@@ -1381,6 +1392,7 @@ const handleBulkUpdated = (succeededIds: number[]) => {
 
 const groups = ref<Group[]>([])
 const loading = ref(false)
+const loadFailed = ref(false)
 const submitting = ref(false)
 const now = ref(new Date())
 let resetTimer: ReturnType<typeof setInterval> | null = null
@@ -1606,6 +1618,7 @@ const loadApiKeys = async () => {
   abortController = controller
   const { signal } = controller
   loading.value = true
+  loadFailed.value = false
   usageStats.value = {}
   usageLoading.value = false
   try {
@@ -1638,10 +1651,8 @@ const loadApiKeys = async () => {
       void loadUsageStats(response.items.map((k) => k.id), signal)
     }
   } catch (error) {
-    if (isAbortError(error)) {
-      return
-    }
-    appStore.showError(t('keys.failedToLoad'))
+    if (signal.aborted || isAbortError(error)) return
+    loadFailed.value = true
   } finally {
     if (abortController === controller) {
       loading.value = false
@@ -1918,7 +1929,7 @@ const handleSubmit = async () => {
     closeModals()
     loadApiKeys()
   } catch (error: any) {
-    const errorMsg = extractLocalizedApiErrorMessage(error) || error.response?.data?.detail || t('keys.failedToSave')
+    const errorMsg = extractApiErrorMessage(error, t('keys.failedToSave'))
     appStore.showError(errorMsg)
     // Don't advance tour on error
   } finally {
@@ -1941,7 +1952,7 @@ const handleDelete = async () => {
     loadApiKeys()
   } catch (error: any) {
     // 优先使用后端返回的错误消息，提供更具体的错误信息给用户
-    const errorMsg = extractLocalizedApiErrorMessage(error) || error?.message || t('keys.failedToDelete')
+    const errorMsg = extractApiErrorMessage(error, t('keys.failedToDelete'))
     appStore.showError(errorMsg)
   }
 }
@@ -2000,7 +2011,7 @@ const resetQuotaUsed = async () => {
       }
     }
   } catch (error: any) {
-    const errorMsg = extractLocalizedApiErrorMessage(error) || error.response?.data?.detail || t('keys.failedToResetQuota')
+    const errorMsg = extractApiErrorMessage(error, t('keys.failedToResetQuota'))
     appStore.showError(errorMsg)
   }
 }
@@ -2031,7 +2042,7 @@ const resetRateLimitUsage = async () => {
       selectedKey.value = refreshedKey
     }
   } catch (error: any) {
-    const errorMsg = extractLocalizedApiErrorMessage(error) || error.response?.data?.detail || t('keys.failedToResetRateLimit')
+    const errorMsg = extractApiErrorMessage(error, t('keys.failedToResetRateLimit'))
     appStore.showError(errorMsg)
   }
 }
@@ -2089,14 +2100,14 @@ const closeCcsClientSelect = () => {
 
 function formatResetTime(resetAt: string | null): string {
   if (!resetAt) return ''
-  const diff = new Date(resetAt).getTime() - now.value.getTime()
-  if (diff <= 0) return t('keys.resetNow')
-  const days = Math.floor(diff / 86400000)
-  const hours = Math.floor((diff % 86400000) / 3600000)
-  const mins = Math.floor((diff % 3600000) / 60000)
-  if (days > 0) return `${days}d ${hours}h`
-  if (hours > 0) return `${hours}h ${mins}m`
-  return `${mins}m`
+  const target = new Date(resetAt)
+  if (target <= now.value) return t('keys.resetNow')
+  const parts = getRemainingDurationParts(target, now.value)
+  if (!parts) return ''
+  const { days, hours, minutes } = parts
+  if (days > 0) return t('common.time.countdown.daysHours', { d: days, h: hours })
+  if (hours > 0) return t('common.time.countdown.hoursMinutes', { h: hours, m: minutes })
+  return t('common.time.countdown.minutes', { m: minutes })
 }
 
 onMounted(() => {
