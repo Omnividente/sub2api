@@ -353,7 +353,7 @@ export default {
     "actualCost": "Списано",
     "accountCost": "Расходы по аккаунтам",
     "userBilled": "Списано с пользователя",
-    "accountBilled": "Списано с аккаунта",
+    "accountBilled": "Расчётный расход по аккаунту",
     "resetNow": "Сейчас",
     "resetPending": "Ожидает обновления",
     "accountMultiplier": "Коэффициент аккаунта",
@@ -461,7 +461,7 @@ export default {
     "exportRateLimited": "Слишком много запросов, экспорт возобновится через {seconds} с",
     "exportExcelSuccess": "История запросов экспортирована в Excel",
     "exportExcelFailed": "Не удалось экспортировать историю запросов",
-    "imageUnit": " изображений",
+    "imageQuantity": "{count} изображение | {count} изображения | {count} изображений",
     "userAgent": "User-Agent",
     "ipGeo": {
       "fetch": "Определить регион",
@@ -1054,7 +1054,8 @@ export default {
       "SERVICE_UNAVAILABLE": "Сервис временно недоступен. Попробуйте позже.",
       "OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_INVALID": "Для настройки тарификации при ответе default допустимы только true и false.",
       "OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_ACCOUNT_INVALID": "Настройка тарификации при ответе default доступна только для аккаунтов OpenAI с API-ключом.",
-      "OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED": "Чтобы сохранить тариф Fast / Ultrafast при ответе default, укажите HTTP(S)-адрес внешнего шлюза.",
+      "OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED": "Укажите пользовательский HTTP(S)-адрес API, чтобы учитывать отправленный Fast / Ultrafast при ответе default.",
+      "OPENAI_BULK_TARGET_INVALID": "Аккаунт № {account_id} не подходит для массового изменения. Проверьте тип аккаунта, адрес API и выбранные параметры.",
       "OPENAI_AUTO_RESET_CREDIT_CONDITION_INVALID": "Для условий автоматического сброса допустимы только true и false.",
       "OPENAI_AUTO_RESET_CREDIT_CONDITION_REQUIRED": "Выберите хотя бы один период для автоматического сброса."
     },

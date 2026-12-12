@@ -482,7 +482,7 @@ export default {
     exportRateLimited: '请求过于频繁，{seconds} 秒后自动继续导出',
     exportExcelSuccess: '使用数据导出成功（Excel格式）',
     exportExcelFailed: '使用数据导出失败',
-    imageUnit: '张',
+    imageQuantity: '{count} 张',
     userAgent: 'User-Agent',
     ipGeo: {
       fetch: '获取地区',
@@ -1082,6 +1082,7 @@ export default {
       OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_INVALID: "忽略 default 档位降级的计费设置只能为 true 或 false。",
       OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_ACCOUNT_INVALID: "忽略 default 档位降级的计费设置仅对 OpenAI API Key 账号可用。",
       OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED: "若要在上游返回 default 时保留 Fast / Ultrafast 计费，请填写自定义 HTTP(S) 基础地址。",
+      OPENAI_BULK_TARGET_INVALID: "批量设置不适用于账号 #{account_id}。请检查账号类型、基础地址及选中的设置。",
       OPENAI_AUTO_RESET_CREDIT_CONDITION_INVALID: "自动重置的触发条件只能为 true 或 false。",
       OPENAI_AUTO_RESET_CREDIT_CONDITION_REQUIRED: "请至少选择一个自动重置的用量窗口。"
     },

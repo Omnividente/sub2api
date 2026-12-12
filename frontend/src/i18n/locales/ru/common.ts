@@ -305,7 +305,7 @@ export default {
     "linuxdo": {
       "signIn": "Продолжить с Linux.do",
       "orContinue": "или продолжить с помощью эл. почты",
-      "callbackTitle": "Выполняется вход",
+      "callbackTitle": "Вход через Linux.do",
       "callbackProcessing": "Завершается вход, подождите...",
       "callbackHint": "Если перенаправление не произошло автоматически, вернитесь на страницу входа и попробуйте ещё раз.",
       "callbackMissingToken": "Отсутствует токен входа, попробуйте ещё раз.",
@@ -318,7 +318,7 @@ export default {
     },
     "dingtalk": {
       "signIn": "Продолжить с DingTalk",
-      "callbackTitle": "Выполняется вход через DingTalk",
+      "callbackTitle": "Вход через DingTalk",
       "callbackProcessing": "Завершается вход через DingTalk, подождите...",
       "callbackHint": "Если перенаправление не произошло автоматически, вернитесь на страницу входа и попробуйте ещё раз.",
       "callbackMissingToken": "Отсутствует токен входа, попробуйте ещё раз.",
@@ -349,7 +349,7 @@ export default {
     },
     "oidc": {
       "signIn": "Продолжить с {providerName}",
-      "callbackTitle": "Выполняется вход через {providerName}",
+      "callbackTitle": "Вход через {providerName}",
       "callbackProcessing": "Завершается вход через {providerName}, подождите...",
       "callbackHint": "Если перенаправление не произошло автоматически, вернитесь на страницу входа и попробуйте ещё раз.",
       "callbackMissingToken": "Отсутствует токен входа, попробуйте ещё раз.",

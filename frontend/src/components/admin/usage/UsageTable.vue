@@ -164,7 +164,7 @@
             <svg class="h-4 w-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            <span class="font-medium text-gray-900 dark:text-white">{{ row.image_count }}{{ t('usage.imageUnit') }}</span>
+            <span class="font-medium text-gray-900 dark:text-white">{{ t('usage.imageQuantity', { count: formatNumberLocaleString(row.image_count, locale) }, row.image_count) }}</span>
             <span class="text-gray-400">({{ formatImageBillingSize(row, t) }})</span>
           </div>
           <!-- Token 请求 -->
@@ -207,15 +207,20 @@
               </div>
             </div>
             <!-- Token Detail Tooltip -->
-            <div
-              class="group relative"
+            <button
+              type="button"
+              class="group relative flex h-4 w-4 cursor-help items-center justify-center rounded-full bg-gray-100 transition-colors hover:bg-blue-100 focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-700 dark:hover:bg-blue-900/50"
+              :aria-label="t('usage.tokenDetails')"
+              :aria-describedby="tokenTooltipVisible && tokenTooltipData?.id === row.id ? tokenTooltipId : undefined"
               @mouseenter="showTokenTooltip($event, row)"
-              @mouseleave="hideTokenTooltip"
+              @mouseleave="hideOnMouseLeave($event, hideTokenTooltip)"
+              @focus="showTokenTooltip($event, row)"
+              @blur="hideTokenTooltip"
+              @click="showTokenTooltip($event, row)"
+              @keydown.esc.stop="hideTokenTooltip"
             >
-              <div class="flex h-4 w-4 cursor-help items-center justify-center rounded-full bg-gray-100 transition-colors group-hover:bg-blue-100 dark:bg-gray-700 dark:group-hover:bg-blue-900/50">
-                <Icon name="infoCircle" size="xs" class="text-gray-400 group-hover:text-blue-500 dark:text-gray-500 dark:group-hover:text-blue-400" />
-              </div>
-            </div>
+              <Icon name="infoCircle" size="xs" aria-hidden="true" class="text-gray-400 group-hover:text-blue-500 dark:text-gray-500 dark:group-hover:text-blue-400" />
+            </button>
           </div>
         </template>
 
@@ -230,15 +235,20 @@
                 class="inline-flex items-center rounded px-1 py-px text-[10px] font-semibold leading-tight bg-amber-100 text-amber-700 ring-1 ring-inset ring-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:ring-amber-500/30"
               >{{ t('admin.usage.longContext') }}</span>
               <!-- Cost Detail Tooltip -->
-              <div
-                class="group relative"
+              <button
+                type="button"
+                class="group relative flex h-4 w-4 cursor-help items-center justify-center rounded-full bg-gray-100 transition-colors hover:bg-blue-100 focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-700 dark:hover:bg-blue-900/50"
+                :aria-label="t('usage.costDetails')"
+                :aria-describedby="tooltipVisible && tooltipData?.id === row.id ? costTooltipId : undefined"
                 @mouseenter="showTooltip($event, row)"
-                @mouseleave="hideTooltip"
+                @mouseleave="hideOnMouseLeave($event, hideTooltip)"
+                @focus="showTooltip($event, row)"
+                @blur="hideTooltip"
+                @click="showTooltip($event, row)"
+                @keydown.esc.stop="hideTooltip"
               >
-                <div class="flex h-4 w-4 cursor-help items-center justify-center rounded-full bg-gray-100 transition-colors group-hover:bg-blue-100 dark:bg-gray-700 dark:group-hover:bg-blue-900/50">
-                  <Icon name="infoCircle" size="xs" class="text-gray-400 group-hover:text-blue-500 dark:text-gray-500 dark:group-hover:text-blue-400" />
-                </div>
-              </div>
+                <Icon name="infoCircle" size="xs" aria-hidden="true" class="text-gray-400 group-hover:text-blue-500 dark:text-gray-500 dark:group-hover:text-blue-400" />
+              </button>
             </div>
             <div v-if="showAccountBilling && row.account_rate_multiplier != null" class="mt-0.5 text-[11px] text-orange-500 dark:text-orange-400">
               A {{ formatCost(accountBilled(row), 6) }}
@@ -331,6 +341,8 @@
     <div
       v-if="tokenTooltipVisible"
       ref="tokenTooltipEl"
+      :id="tokenTooltipId"
+      role="tooltip"
       class="fixed z-[9999] pointer-events-none"
       :style="{
         left: tokenTooltipPosition.x + 'px',
@@ -425,6 +437,8 @@
     <div
       v-if="tooltipVisible"
       ref="tooltipEl"
+      :id="costTooltipId"
+      role="tooltip"
       class="fixed z-[9999] pointer-events-none"
       :style="{
         left: tooltipPosition.x + 'px',
@@ -474,7 +488,7 @@
             <template v-else-if="tooltipData && isImageUsage(tooltipData)">
               <div class="flex items-center justify-between gap-4">
                 <span class="text-gray-400">{{ t('usage.imageCount') }}</span>
-                <span class="font-medium text-white">{{ tooltipData.image_count }}{{ t('usage.imageUnit') }}</span>
+                <span class="font-medium text-white">{{ formatNumberLocaleString(tooltipData.image_count, locale) }}</span>
               </div>
               <div class="flex items-center justify-between gap-4">
                 <span class="text-gray-400">{{ t('usage.imageBillingSize') }}</span>
@@ -560,7 +574,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, type Ref } from 'vue'
+import { computed, nextTick, ref, useId, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/stores/app'
 import { formatCurrency, formatDateTime, formatNumberLocaleString, formatReasoningEffort, reasoningEffortValuesEqual } from '@/utils/format'
@@ -719,12 +733,14 @@ const copyUpstreamRequestId = (upstreamRequestId: string) =>
   copyIdentifier(upstreamRequestId, t('admin.usage.upstreamRequestIdCopied'))
 
 // Tooltip state - cost
+const costTooltipId = useId()
 const tooltipVisible = ref(false)
 const tooltipPosition = ref({ x: 0, y: 0 })
 const tooltipEl = ref<HTMLElement | null>(null)
 const tooltipData = ref<AdminUsageLog | null>(null)
 
 // Tooltip state - token
+const tokenTooltipId = useId()
 const tokenTooltipVisible = ref(false)
 const tokenTooltipPosition = ref({ x: 0, y: 0 })
 const tokenTooltipEl = ref<HTMLElement | null>(null)
@@ -821,8 +837,12 @@ const displayReasoningEffort = (effort: string | null | undefined) => {
   return label
 }
 
+const hideOnMouseLeave = (event: MouseEvent, hide: () => void) => {
+  if (!(event.currentTarget as HTMLElement).matches(':focus')) hide()
+}
+
 // Cost tooltip functions
-const showTooltip = (event: MouseEvent, row: AdminUsageLog) => {
+const showTooltip = (event: Event, row: AdminUsageLog) => {
   const target = event.currentTarget as HTMLElement
   const rect = target.getBoundingClientRect()
   tooltipData.value = row
@@ -836,7 +856,7 @@ const hideTooltip = () => {
 }
 
 // Token tooltip functions
-const showTokenTooltip = (event: MouseEvent, row: AdminUsageLog) => {
+const showTokenTooltip = (event: Event, row: AdminUsageLog) => {
   const target = event.currentTarget as HTMLElement
   const rect = target.getBoundingClientRect()
   tokenTooltipData.value = row

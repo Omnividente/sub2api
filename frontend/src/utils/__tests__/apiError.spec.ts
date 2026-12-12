@@ -32,6 +32,24 @@ describe('OpenAI account validation errors', () => {
     }
   })
 
+  it('identifies the incompatible account in a bulk settings error', async () => {
+    const previousLocale = i18n.global.locale.value
+    await loadLocaleMessages('ru')
+    i18n.global.locale.value = 'ru'
+    try {
+      const error = {
+        reason: 'OPENAI_BULK_TARGET_INVALID',
+        message: 'account 92: ignoring default service_tier downgrade requires a custom HTTP(S) base URL',
+        metadata: { account_id: '92' },
+      }
+      for (const shape of [error, { response: { data: error } }]) {
+        expect(extractApiErrorMessage(shape)).toContain('Аккаунт № 92')
+      }
+    } finally {
+      i18n.global.locale.value = previousLocale
+    }
+  })
+
   it('keeps the original reason if the translation is missing', () => {
     const reason = 'OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED'
     const hasTranslation = vi.spyOn(i18n.global, 'te').mockReturnValue(false)

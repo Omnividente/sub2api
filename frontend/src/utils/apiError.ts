@@ -20,6 +20,7 @@ interface ApiErrorLike {
       message?: string
       code?: number | string
       reason?: string
+      metadata?: Record<string, unknown>
     }
   }
 }
@@ -69,6 +70,7 @@ const accountValidationReasons: Record<string, true> = {
   OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_INVALID: true,
   OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_ACCOUNT_INVALID: true,
   OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED: true,
+  OPENAI_BULK_TARGET_INVALID: true,
   OPENAI_AUTO_RESET_CREDIT_CONDITION_INVALID: true,
   OPENAI_AUTO_RESET_CREDIT_CONDITION_REQUIRED: true,
 }
@@ -82,7 +84,12 @@ export function extractLocalizedApiErrorMessage(err: unknown): string | undefine
   const locale = getLocale()
   if (typeof reason === 'string' && Object.prototype.hasOwnProperty.call(accountValidationReasons, reason)) {
     const key = `errors.api.${reason}`
-    return i18n.global.te(key, locale) ? i18n.global.t(key) : reason
+    if (!i18n.global.te(key, locale)) return reason
+    if (reason === 'OPENAI_BULK_TARGET_INVALID') {
+      const accountID = (error.metadata ?? error.response?.data?.metadata)?.account_id
+      return typeof accountID === 'string' && accountID ? i18n.global.t(key, { account_id: accountID }) : reason
+    }
+    return i18n.global.t(key)
   }
   if (locale !== 'ru') return undefined
 

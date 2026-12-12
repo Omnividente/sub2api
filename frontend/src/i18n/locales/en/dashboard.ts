@@ -477,7 +477,7 @@ export default {
     exportRateLimited: 'Too many requests, export will resume in {seconds} seconds',
     exportExcelSuccess: 'Usage data exported successfully (Excel format)',
     exportExcelFailed: 'Failed to export usage data',
-    imageUnit: ' images',
+    imageQuantity: '{count} image | {count} images',
     userAgent: 'User-Agent',
     ipGeo: {
       fetch: 'Fetch region',
@@ -1078,6 +1078,7 @@ export default {
       OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_INVALID: "The billing setting for default tier responses must be true or false.",
       OPENAI_IGNORE_DEFAULT_SERVICE_TIER_DOWNGRADE_ACCOUNT_INVALID: "The billing setting for default tier responses is only available for OpenAI API key accounts.",
       OPENAI_TIER_CUSTOM_ENDPOINT_REQUIRED: "Enter a custom HTTP(S) base URL to keep Fast / Ultrafast pricing for default tier responses.",
+      OPENAI_BULK_TARGET_INVALID: "Bulk settings do not apply to account #{account_id}. Check the account type, base URL, and selected settings.",
       OPENAI_AUTO_RESET_CREDIT_CONDITION_INVALID: "Automatic reset conditions must be true or false.",
       OPENAI_AUTO_RESET_CREDIT_CONDITION_REQUIRED: "Select at least one usage period for automatic reset."
     },

@@ -66,6 +66,19 @@ describe('Russian count forms', () => {
     await initI18n()
     expect(i18n.global.t('admin.accounts.modelCount', { count: count.toLocaleString('ru-RU') }, count)).toBe(expected)
   })
+
+  it('uses the right form for image counts in the request history', async () => {
+    localStorage.setItem(localeKey, 'ru')
+    // The i18n module reads the saved locale at import time.
+    const { i18n, initI18n } = await import('../index')
+    await initI18n()
+    const forms = [
+      [0, 'изображений'], [1, 'изображение'], [2, 'изображения'], [5, 'изображений'],
+      [11, 'изображений'], [21, 'изображение'], [22, 'изображения'], [25, 'изображений'],
+    ] as const
+    expect(forms.map(([count]) => i18n.global.t('usage.imageQuantity', { count }, count)))
+      .toEqual(forms.map(([count, unit]) => `${count} ${unit}`))
+  })
 })
 
 describe('OpenAI account copy', () => {
