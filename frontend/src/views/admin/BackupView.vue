@@ -115,9 +115,20 @@
             </div>
           </template>
 
-          <div>
-            <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">{{ t('admin.backup.imageStorage.publicBaseUrl') }}</label>
-            <input v-model="imageStorageForm.public_base_url" class="input w-full" :placeholder="t('admin.backup.imageStorage.publicBaseUrlPlaceholder')" />
+          <div class="min-w-0">
+            <label for="image-storage-public-base-url" class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
+              {{ t('admin.backup.imageStorage.publicBaseUrl') }}
+            </label>
+            <input
+              id="image-storage-public-base-url"
+              v-model="imageStorageForm.public_base_url"
+              class="input w-full"
+              placeholder="https://images.example.com"
+              aria-describedby="image-storage-public-base-url-hint"
+            />
+            <p id="image-storage-public-base-url-hint" class="input-hint">
+              {{ t('admin.backup.imageStorage.publicBaseUrlHint') }}
+            </p>
           </div>
           <div>
             <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">{{ t('admin.backup.imageStorage.presignExpiryHours') }}</label>

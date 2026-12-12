@@ -120,7 +120,7 @@ export default {
         bucketInherited: 'Leave empty to use the backup bucket',
         prefix: 'Key prefix',
         publicBaseUrl: 'Public base URL',
-        publicBaseUrlPlaceholder: 'Leave empty to return presigned links',
+        publicBaseUrlHint: 'Leave empty to return presigned links',
         presignExpiryHours: 'Presigned link TTL (hours)',
         saved: 'Async image object storage saved'
       },

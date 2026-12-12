@@ -120,7 +120,7 @@ export default {
         bucketInherited: '留空则沿用备份存储桶',
         prefix: 'Key 前缀',
         publicBaseUrl: '公开访问域名',
-        publicBaseUrlPlaceholder: '留空则返回预签名临时链接',
+        publicBaseUrlHint: '留空则返回预签名临时链接',
         presignExpiryHours: '预签名链接有效期（小时）',
         saved: '异步生图对象存储配置已保存'
       },
