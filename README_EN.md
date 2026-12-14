@@ -1,6 +1,6 @@
 # Sub2API Russian localization
 
-The published release `ru-v0.2.29-r4` brings Russian localization to Sub2API **0.2.29**. The prebuilt package targets Linux x86-64. [Download](https://github.com/Omnividente/sub2api/releases/tag/ru-v0.2.29-r4) · [Russian installation and rollback guide](README_RU.md)
+The published release `ru-v0.2.29-r5` brings Russian localization to Sub2API **0.2.29**. The prebuilt package targets Linux x86-64. [Download](https://github.com/Omnividente/sub2api/releases/tag/ru-v0.2.29-r5) · [Russian installation and rollback guide](README_RU.md)
 
 Build instructions are in the [maintenance guide](MAINTAINING_RU.md#собрать-и-выпустить).
 

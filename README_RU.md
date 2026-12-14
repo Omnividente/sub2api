@@ -2,16 +2,16 @@
 
 [Главная](README.md) · [English](README_EN.md) · [Релизы](https://github.com/Omnividente/sub2api/releases)
 
-Опубликованный выпуск `ru-v0.2.29-r4` содержит Sub2API `0.2.29` с ревизией русификации `r4`. Пакет собран для Linux x86-64 (`uname -m` выводит `x86_64`). Версию и коммит исполняемого файла показывает `./sub2api -version`. Версии инструментов и коммиты исходников указаны в `build-info.json`.
+Опубликованный выпуск `ru-v0.2.29-r5` содержит Sub2API `0.2.29` с ревизией русификации `r5`. Пакет собран для Linux x86-64 (`uname -m` выводит `x86_64`). Версию и коммит исполняемого файла показывает `./sub2api -version`. Версии инструментов и коммиты исходников указаны в `build-info.json`.
 
-[Скачать ru-v0.2.29-r4](https://github.com/Omnividente/sub2api/releases/tag/ru-v0.2.29-r4). Порядок сборки описан в [руководстве по сопровождению](MAINTAINING_RU.md#собрать-и-выпустить).
+[Скачать ru-v0.2.29-r5](https://github.com/Omnividente/sub2api/releases/tag/ru-v0.2.29-r5). Порядок сборки описан в [руководстве по сопровождению](MAINTAINING_RU.md#собрать-и-выпустить).
 
 ## Скачать и проверить
 
 Выполните команды в пустом каталоге. При несовпадении контрольной суммы остановитесь.
 
 ```bash
-tag=ru-v0.2.29-r4
+tag=ru-v0.2.29-r5
 base="https://github.com/Omnividente/sub2api/releases/download/$tag"
 archive="sub2api-$tag-linux-amd64.tar.gz"
 for file in "$archive" SHA256SUMS build-info.json; do
