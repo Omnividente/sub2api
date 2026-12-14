@@ -1,5 +1,6 @@
 export default {
   common: {
+    topN: 'Top {count}',
     closeDialog: "Close modal",
     closeNotification: "Close notification",
     loadingPage: "Loading",
@@ -141,6 +142,7 @@ export default {
   },
 
   legal: {
+    documentTitle: 'Legal Document',
     loadFailed: 'Failed to load document',
     retryLater: 'Refresh the page and try again later.',
     notFound: 'Document not found',
@@ -283,7 +285,7 @@ export default {
     sendCode: 'Send code',
     clickToResend: 'Click to resend code',
     resendCode: 'Resend verification code',
-    sendCodeDesc: "We'll send a verification code to",
+    sendCodeDesc: "We'll send a verification code to {email}.",
     codeSentSuccess: 'Verification code sent! Please check your inbox.',
     verifying: 'Verifying...',
     verifyAndCreate: 'Verify & Create Account',
@@ -327,6 +329,7 @@ export default {
       completeRegistrationFailed: 'Registration failed. Please check your invitation code and try again.'
     },
     dingtalk: {
+      emailTitle: 'Email for DingTalk Sign-In',
       signIn: 'Continue with DingTalk',
       callbackTitle: 'Signing you in with DingTalk',
       callbackProcessing: 'Completing DingTalk login, please wait...',

@@ -47,7 +47,7 @@
           {{ t('errors.pageNotFound') }}
         </h1>
         <p class="text-gray-500 dark:text-dark-400">
-          The page you are looking for doesn't exist or has been moved.
+          {{ t('errors.pageNotFoundDescription') }}
         </p>
       </div>
 
@@ -55,22 +55,22 @@
       <div class="flex flex-col justify-center gap-3 sm:flex-row">
         <button @click="goBack" class="btn btn-secondary">
           <Icon name="arrowLeft" size="md" class="mr-2" />
-          Go Back
+          {{ t('common.back') }}
         </button>
         <router-link to="/dashboard" class="btn btn-primary">
           <Icon name="home" size="md" class="mr-2" />
-          Go to Dashboard
+          {{ t('errors.goToDashboard') }}
         </router-link>
       </div>
 
       <!-- Help Link -->
-      <p class="mt-8 text-sm text-gray-400 dark:text-dark-500">
-        Need help?
+      <p v-if="supportUrl" class="mt-8 text-sm text-gray-500 dark:text-dark-400">
+        {{ t('errors.needHelp') }}
         <a
-          href="#"
+          :href="supportUrl"
           class="text-primary-600 transition-colors hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
         >
-          Contact support
+          {{ t('common.contactSupport') }}
         </a>
       </p>
     </div>
@@ -78,12 +78,17 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import Icon from '@/components/icons/Icon.vue'
+import { useAppStore } from '@/stores'
+import { sanitizeUrl } from '@/utils/url'
 
 const { t } = useI18n()
 const router = useRouter()
+const appStore = useAppStore()
+const supportUrl = computed(() => sanitizeUrl(appStore.contactInfo))
 
 function goBack(): void {
   router.back()
