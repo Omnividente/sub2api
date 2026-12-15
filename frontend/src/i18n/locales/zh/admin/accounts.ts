@@ -446,6 +446,15 @@ export default {
         refreshSuccess: 'OpenCode Go 用量已刷新',
         refreshFailed: '刷新 OpenCode Go 用量失败',
         errors: {
+          request_failed: '无法获取 OpenCode Go 用量。',
+          empty_response: 'OpenCode Go 返回了空响应。',
+          response_host_mismatch: '响应并非来自预期的 OpenCode Go 地址。',
+          redirect_blocked: 'OpenCode Go 重定向了请求。重定向已被阻止。',
+          unauthorized: 'OpenCode Go 拒绝了登录凭据（HTTP 401）。',
+          http_error: 'OpenCode Go 返回了 HTTP 错误。',
+          response_read_failed: '无法读取 OpenCode Go 的响应。',
+          response_too_large: 'OpenCode Go 的响应超出大小限制。',
+          invalid_json: '无法解析 OpenCode Go 响应中的用量数据。',
           OPENCODE_GO_USAGE_REFRESH_RATE_LIMITED: '刷新过于频繁，请在 {retry_after_seconds} 秒后重试。',
           forbidden: '上游返回 403：可能是订阅缺失/失效，也可能是 WAF 或访问策略拦截，请结合网络路径与 HTTP 状态排查。'
         }
@@ -1814,6 +1823,7 @@ export default {
       reAuthorizedSuccess: '账号重新授权成功',
       // Test Modal
       testAccountConnection: '测试账号连接',
+      testHttpStatus: '服务器返回了 HTTP {status}。',
       errorPrefix: '错误：{message}',
       imagePreviewAlt: '测试图片 {index}',
       imageLightboxAlt: '图片预览',

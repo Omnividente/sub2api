@@ -1186,6 +1186,7 @@ export default {
         enabledHint: 'Accounts are limited to OpenAI accounts bound to this group, at most 10.',
         disabledHint: 'Disabled: ordinary lists use local mappings or defaults; Codex uses a local catalog when configured, otherwise scheduler discovery.',
         accounts: 'Pinned accounts',
+        unpinAccount: 'Unpin account {id}',
         searchPlaceholder: 'Search accounts (OpenAI accounts in this group)',
         searchEmpty: 'No matching accounts',
         fallback: 'Fall back to the scheduler when all pinned accounts are unavailable',

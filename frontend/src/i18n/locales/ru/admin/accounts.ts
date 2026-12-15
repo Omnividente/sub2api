@@ -214,6 +214,15 @@ export default {
       "refreshSuccess": "Данные о расходе квоты OpenCode Go обновлены",
       "refreshFailed": "Не удалось обновить данные о расходе квоты OpenCode Go",
       "errors": {
+        "request_failed": "Не удалось получить данные о расходе квоты OpenCode Go.",
+        "empty_response": "В ответе OpenCode Go нет данных.",
+        "response_host_mismatch": "Ответ пришёл не с того адреса, с которого ожидались данные OpenCode Go.",
+        "redirect_blocked": "OpenCode Go перенаправил запрос. Переход по новому адресу заблокирован.",
+        "unauthorized": "OpenCode Go не принял данные для входа (HTTP 401).",
+        "http_error": "OpenCode Go вернул ошибку HTTP.",
+        "response_read_failed": "Не удалось прочитать ответ OpenCode Go.",
+        "response_too_large": "Ответ OpenCode Go превышает допустимый размер.",
+        "invalid_json": "Не удалось разобрать данные о расходе квоты в ответе OpenCode Go.",
         "OPENCODE_GO_USAGE_REFRESH_RATE_LIMITED": "Слишком частые обновления. Повторите попытку через {retry_after_seconds} с.",
         "forbidden": "Вышестоящий сервис вернул 403: возможно, подписка OpenCode Go отсутствует/истекла или доступ блокирует WAF/политика доступа; проверьте сетевой путь и HTTP-статус."
       }
@@ -1618,6 +1627,7 @@ export default {
     "inputMethod": "Способ ввода",
     "reAuthorizedSuccess": "Аккаунт успешно повторно авторизован",
     "testAccountConnection": "Проверить подключение аккаунта",
+    "testHttpStatus": "Сервер вернул код HTTP {status}.",
     "errorPrefix": "Ошибка: {message}",
     "imagePreviewAlt": "Тестовое изображение {index}",
     "imageLightboxAlt": "Предпросмотр изображения",

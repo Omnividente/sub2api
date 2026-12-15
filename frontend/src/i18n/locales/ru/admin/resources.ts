@@ -331,6 +331,7 @@ export default {
     "groupRequired": "Выберите группу подписки",
     "days": " дн.",
     "status": {
+      "active": "Активен",
       "unused": "Не использован",
       "used": "Использован",
       "expired": "Истёк",

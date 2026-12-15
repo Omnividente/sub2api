@@ -215,6 +215,15 @@ export default {
         refreshSuccess: 'OpenCode Go usage refreshed',
         refreshFailed: 'Failed to refresh OpenCode Go usage',
         errors: {
+          request_failed: 'Could not retrieve OpenCode Go usage.',
+          empty_response: 'OpenCode Go returned an empty response.',
+          response_host_mismatch: 'The response did not come from the expected OpenCode Go address.',
+          redirect_blocked: 'OpenCode Go redirected the request. The redirect was blocked.',
+          unauthorized: 'OpenCode Go rejected the credentials (HTTP 401).',
+          http_error: 'OpenCode Go returned an HTTP error.',
+          response_read_failed: 'Could not read the OpenCode Go response.',
+          response_too_large: 'The OpenCode Go response exceeds the size limit.',
+          invalid_json: 'Could not parse the usage data in the OpenCode Go response.',
           OPENCODE_GO_USAGE_REFRESH_RATE_LIMITED: 'Refresh is limited. Try again in {retry_after_seconds} seconds.',
           forbidden: 'Upstream returned 403: could be a missing/expired OpenCode Go subscription or a WAF/access-policy block; check the network path and HTTP status.'
         }
@@ -1710,6 +1719,7 @@ export default {
       reAuthorizedSuccess: 'Account re-authorized successfully',
       // Test Modal
       testAccountConnection: 'Test Account Connection',
+      testHttpStatus: 'The server returned HTTP {status}.',
       errorPrefix: 'Error: {message}',
       imagePreviewAlt: 'Test image {index}',
       imageLightboxAlt: 'Image preview',

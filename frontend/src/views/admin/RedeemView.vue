@@ -130,9 +130,9 @@
 
           <template #cell-value="{ value, row }">
             <span class="text-sm font-medium text-gray-900 dark:text-white">
-              <template v-if="row.type === 'balance'">${{ value.toFixed(2) }}</template>
+              <template v-if="row.type === 'balance'">{{ displayAmount(value) }}</template>
               <template v-else-if="row.type === 'subscription'">
-                {{ row.validity_days || 30 }} {{ t('admin.redeem.days') }}
+                {{ displayDays(row.validity_days || 30) }}
                 <span v-if="row.group" class="ml-1 text-xs text-gray-500 dark:text-gray-400"
                   >({{ row.group.name }})</span
                 >
@@ -152,7 +152,7 @@
                     : 'badge-danger'
               ]"
             >
-              {{ t('admin.redeem.status.' + value) }}
+              {{ displayStatus(value) }}
             </span>
           </template>
 
@@ -613,13 +613,16 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { getLocale } from '@/i18n'
 import { useAppStore } from '@/stores/app'
 import { useClipboard } from '@/composables/useClipboard'
 import { useTableSelection } from '@/composables/useTableSelection'
 import { getPersistedPageSize } from '@/composables/usePersistedPageSize'
 import { adminAPI } from '@/api/admin'
 import {
+  formatCurrency,
   formatDateTime,
+  formatNumberLocaleString,
   getBrowserTimeZone,
   parseDateTimeLocalInput
 } from '@/utils/format'
@@ -642,10 +645,26 @@ import GroupBadge from '@/components/common/GroupBadge.vue'
 import GroupOptionItem from '@/components/common/GroupOptionItem.vue'
 import Icon from '@/components/icons/Icon.vue'
 
-const { t } = useI18n()
+const { t, te } = useI18n()
 const appStore = useAppStore()
 const { copyToClipboard: clipboardCopy } = useClipboard()
 const browserTimeZone = getBrowserTimeZone()
+
+function displayStatus(status: RedeemCode['status']): string {
+  const key = 'admin.redeem.status.' + status
+  return te(key) ? t(key) : status
+}
+
+function displayAmount(value: number): string {
+  if (getLocale() !== 'ru') return '$' + value.toFixed(2)
+  return formatCurrency(value, 'USD', { minimumFractionDigits: 2, fractionDigits: 8 })
+}
+
+function displayDays(days: number): string {
+  return getLocale() === 'ru'
+    ? t('redeem.days', { days: formatNumberLocaleString(days) }, Math.abs(days))
+    : `${days} ${t('admin.redeem.days')}`
+}
 
 interface GroupOption {
   value: number

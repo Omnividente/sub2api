@@ -717,7 +717,7 @@ export default {
       "timePricingRowHintPeak": "; цены в этой строке не учитывают коэффициент часов пик — там, где этот период пересекается с часами пик {window}, пересекающаяся часть дополнительно умножается на ×{multiplier}",
       "timePricingWeekdays": "Будни",
       "timePricingRateHint": "Итоговый коэффициент {rate} × множитель периода {multiplier}",
-      "paidPrice": "Ваша цена (со скидкой)",
+      "paidPrice": "Ваша цена",
       "officialPrice": "Официальная цена",
       "rate": "Коэффициент",
       "unitPerMillion": "$ / 1 млн токенов",
