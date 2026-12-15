@@ -738,6 +738,38 @@ describe("admin SettingsView payment visible method controls", () => {
     adminSettingsFetch.mockResolvedValue(undefined);
   });
 
+  it.each(["0,14", "0.14", "0,000001", "0.140845"])("keeps every decimal multiplier keystroke for %s", async (raw) => {
+    const wrapper = mountView();
+    await flushPromises();
+    await openPaymentTab(wrapper);
+    const input = wrapper.findAll("input").find((el) =>
+      el.element.previousElementSibling?.textContent?.trim() === "admin.settings.payment.balanceRechargeMultiplier")!;
+    for (let i = 1; i <= raw.length; i++) {
+      await input.setValue(raw.slice(0, i));
+      expect(input.element.value).toBe(raw.slice(0, i));
+    }
+    await wrapper.get("form").trigger("submit.prevent");
+    await flushPromises();
+    expect(updateSettings.mock.calls[0][0].payment_balance_recharge_multiplier).toBe(Number(raw.replace(",", ".")));
+    wrapper.unmount();
+  });
+
+  it("blocks invalid decimal multipliers without falling back to one", async () => {
+    const wrapper = mountView();
+    await flushPromises();
+    await openPaymentTab(wrapper);
+    const input = wrapper.findAll("input").find((el) =>
+      el.element.previousElementSibling?.textContent?.trim() === "admin.settings.payment.balanceRechargeMultiplier")!;
+    for (const raw of ["", "0", "-1", "0.1234567", "0,1.4", "1e2", "0,"]) {
+      await input.setValue(raw);
+      await wrapper.get("form").trigger("submit.prevent");
+      await flushPromises();
+      expect(updateSettings).not.toHaveBeenCalled();
+      expect(showError).toHaveBeenCalledWith("admin.settings.payment.balanceRechargeMultiplierInvalid");
+    }
+    wrapper.unmount();
+  });
+
   it("localizes the default subtitle in Russian and preserves the saved value", async () => {
     localeRef.value = "ru";
     getSettings.mockResolvedValue({ ...baseSettingsResponse, site_subtitle: DEFAULT_SITE_SUBTITLE });

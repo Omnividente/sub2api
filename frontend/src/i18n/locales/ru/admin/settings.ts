@@ -801,6 +801,7 @@ export default {
       "maxAmount": "Максимальная сумма",
       "dailyLimit": "Дневной лимит",
       "balanceRechargeMultiplier": "Множитель пополнения баланса",
+      "balanceRechargeMultiplierInvalid": "Множитель пополнения баланса должен быть больше нуля. Введите не более 6 знаков после запятой.",
       "balanceRechargeMultiplierHint": "Сколько USD зачисляется на баланс при пополнении на одну денежную единицу. Для всех способов оплаты действует один коэффициент (до 6 знаков после запятой).",
       "balanceRechargePreview": "Базовое зачисление за единицу валюты оплаты: {usd} USD",
       "subscriptionUsdToCnyRate": "Курс USD к CNY для подписок",

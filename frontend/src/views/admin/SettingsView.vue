@@ -7952,20 +7952,14 @@
                     />
                   </div>
                   <div>
-                    <label class="input-label">{{
+                    <label for="payment-balance-recharge-multiplier" class="input-label">{{
                       t("admin.settings.payment.balanceRechargeMultiplier")
                     }}</label>
                     <input
-                      :value="form.payment_balance_recharge_multiplier || ''"
-                      @input="
-                        form.payment_balance_recharge_multiplier =
-                          parseFloat(
-                            ($event.target as HTMLInputElement).value,
-                          ) || 1
-                      "
-                      type="number"
-                      step="0.000001"
-                      min="0.000001"
+                      id="payment-balance-recharge-multiplier"
+                      v-model="form.payment_balance_recharge_multiplier"
+                      type="text"
+                      inputmode="decimal"
                       class="input"
                     />
                     <p class="mt-0.5 text-xs text-gray-400">
@@ -7976,14 +7970,14 @@
                       }}
                     </p>
                     <p
+                      v-if="balanceRechargeMultiplier !== null"
                       class="mt-1 text-xs font-medium text-primary-600 dark:text-primary-400"
                     >
                       {{
                         t("admin.settings.payment.balanceRechargePreview", {
-                          usd: formatBalanceRechargeMultiplier(
-                            Number(form.payment_balance_recharge_multiplier) ||
-                              1,
-                          ),
+                          usd: locale === "ru"
+                            ? formatBalanceRechargeMultiplier(balanceRechargeMultiplier).replace(".", ",")
+                            : formatBalanceRechargeMultiplier(balanceRechargeMultiplier),
                         })
                       }}
                     </p>
@@ -8914,6 +8908,8 @@ import BackupSettings from "@/views/admin/BackupView.vue";
 import EmailTemplateEditor from "@/views/admin/settings/EmailTemplateEditor.vue";
 import RechargeBonusTierEditor from "@/components/admin/settings/RechargeBonusTierEditor.vue";
 import {
+  BALANCE_RECHARGE_MULTIPLIER_MAX_DECIMALS,
+  formatBalanceRechargeMultiplier,
   normalizeRechargeBonusMode,
   normalizeRechargeBonusTiers,
   sanitizeRechargeBonusTiersForSubmit,
@@ -8934,7 +8930,7 @@ import AdminAccessKeysSettings from "@/components/admin/settings/AdminAccessKeys
 import TotpStepUpDialog from "@/components/auth/TotpStepUpDialog.vue";
 import { affiliatesAPI, type AffiliateAdminEntry, type SimpleUser as AffiliateSimpleUser } from "@/api/admin/affiliates";
 import { extractApiErrorMessage, extractI18nErrorMessage } from "@/utils/apiError";
-import { formatBalanceRechargeMultiplier } from "@/utils/rechargeBonus";
+import { parseDecimalAmount } from "@/utils/decimalAmount";
 import { useAppStore } from "@/stores";
 import { useAdminSettingsStore } from "@/stores/adminSettings";
 import { normalizeVisibleMethod } from "@/components/payment/paymentFlow";
@@ -9595,7 +9591,9 @@ type SettingsForm = Omit<
   | "wechat_connect_mp_enabled"
   | "wechat_connect_mobile_enabled"
   | "openai_oauth_scheduling_rate_multiplier"
+  | "payment_balance_recharge_multiplier"
 > & {
+  payment_balance_recharge_multiplier: number | string;
   /** Form always binds a concrete boolean (SystemSettings marks this optional). */
   channel_monitor_hide_throughput: boolean;
   channel_monitor_show_quota: boolean;
@@ -11195,7 +11193,21 @@ const siteBillingModeHint = computed(() =>
   t(`admin.settings.features.siteBillingMode.hints.${SITE_BILLING_MODE_I18N_KEYS[siteBillingMode.value]}`),
 );
 
+const balanceRechargeMultiplier = computed(() => {
+  const raw = form.payment_balance_recharge_multiplier;
+  const amount = parseDecimalAmount(raw, "any");
+  const places = String(raw).split(/[.,]/)[1]?.length ?? 0;
+  return amount !== null && amount > 0 && places <= BALANCE_RECHARGE_MULTIPLIER_MAX_DECIMALS
+    ? amount
+    : null;
+});
+
 async function saveSettings() {
+  const multiplier = balanceRechargeMultiplier.value;
+  if (multiplier === null) {
+    appStore.showError(t("admin.settings.payment.balanceRechargeMultiplierInvalid"));
+    return;
+  }
   saving.value = true;
   try {
     const normalizedTableDefaultPageSize = Math.floor(
@@ -11579,8 +11591,7 @@ async function saveSettings() {
       payment_order_timeout_minutes:
         Number(form.payment_order_timeout_minutes) || 0,
       payment_balance_disabled: form.payment_balance_disabled,
-      payment_balance_recharge_multiplier:
-        Number(form.payment_balance_recharge_multiplier) || 1,
+      payment_balance_recharge_multiplier: multiplier,
       payment_subscription_usd_to_cny_rate:
         Number(form.payment_subscription_usd_to_cny_rate) || 0,
       payment_recharge_fee_rate: Number(form.payment_recharge_fee_rate) || 0,
