@@ -36,11 +36,10 @@
               <td class="px-3 py-2">
                 <div class="flex items-center gap-1">
                   <input
-                    v-model.number="row.daily_limit_usd"
+                    v-model="row.daily_limit_usd"
                     :aria-label="t('admin.users.platformQuota.limitLabel', { platform: row.platform, window: t('admin.users.platformQuota.windowDaily') })"
-                    type="number"
-                    min="0"
-                    step="0.01"
+                    type="text"
+                    inputmode="decimal"
                     class="input w-28 px-2"
                     :placeholder="t('admin.users.platformQuota.placeholder')"
                   />
@@ -57,11 +56,10 @@
               <td class="px-3 py-2">
                 <div class="flex items-center gap-1">
                   <input
-                    v-model.number="row.weekly_limit_usd"
+                    v-model="row.weekly_limit_usd"
                     :aria-label="t('admin.users.platformQuota.limitLabel', { platform: row.platform, window: t('admin.users.platformQuota.windowWeekly') })"
-                    type="number"
-                    min="0"
-                    step="0.01"
+                    type="text"
+                    inputmode="decimal"
                     class="input w-28 px-2"
                     :placeholder="t('admin.users.platformQuota.placeholder')"
                   />
@@ -78,11 +76,10 @@
               <td class="px-3 py-2">
                 <div class="flex items-center gap-1">
                   <input
-                    v-model.number="row.monthly_limit_usd"
+                    v-model="row.monthly_limit_usd"
                     :aria-label="t('admin.users.platformQuota.limitLabel', { platform: row.platform, window: t('admin.users.platformQuota.windowMonthly') })"
-                    type="number"
-                    min="0"
-                    step="0.01"
+                    type="text"
+                    inputmode="decimal"
                     class="input w-28 px-2"
                     :placeholder="t('admin.users.platformQuota.placeholder')"
                   />
@@ -128,6 +125,7 @@ import { adminAPI } from '@/api/admin'
 import { platformQuotaPlatforms } from '@/api/admin/users'
 import type { AdminUser, PlatformQuotaItem, PlatformQuotaPlatform, PlatformQuotaWindow } from '@/types'
 import BaseDialog from '@/components/common/BaseDialog.vue'
+import { parseDecimalAmount } from '@/utils/decimalAmount'
 import { formatPlatformQuota } from '@/utils/format'
 
 const props = defineProps<{ show: boolean; user: AdminUser | null }>()
@@ -138,9 +136,9 @@ const appStore = useAppStore()
 
 interface QuotaRow {
   platform: PlatformQuotaPlatform
-  daily_limit_usd: number | null
-  weekly_limit_usd: number | null
-  monthly_limit_usd: number | null
+  daily_limit_usd: number | string | null
+  weekly_limit_usd: number | string | null
+  monthly_limit_usd: number | string | null
   daily_usage_usd: number
   weekly_usage_usd: number
   monthly_usage_usd: number
@@ -255,13 +253,14 @@ function onClearAll() {
 
 async function onSave() {
   if (!props.user) return
-  // 拒绝非法数值，避免 normalizeLimit 将其静默转换为 null（无限额）。
+  // Only an empty field means unlimited. Reject malformed input before replacing all quotas.
   const invalid: string[] = []
   for (const row of quotas.value) {
     for (const win of ['daily', 'weekly', 'monthly'] as const) {
       const v = row[`${win}_limit_usd` as const]
-      if (typeof v === 'number' && (!Number.isFinite(v) || v < 0)) {
-        invalid.push(`${row.platform}.${win}`)
+      if (v !== null && v !== '' && parseDecimalAmount(v) === null) {
+        const period = t(`admin.users.platformQuota.window${win.charAt(0).toUpperCase() + win.slice(1)}`)
+        invalid.push(t('admin.users.platformQuota.limitLabel', { platform: row.platform, window: period }))
       }
     }
   }
@@ -274,9 +273,9 @@ async function onSave() {
   try {
     const payload = quotas.value.map((r) => ({
       platform: r.platform,
-      daily_limit_usd: normalizeLimit(r.daily_limit_usd),
-      weekly_limit_usd: normalizeLimit(r.weekly_limit_usd),
-      monthly_limit_usd: normalizeLimit(r.monthly_limit_usd),
+      daily_limit_usd: parseDecimalAmount(r.daily_limit_usd),
+      weekly_limit_usd: parseDecimalAmount(r.weekly_limit_usd),
+      monthly_limit_usd: parseDecimalAmount(r.monthly_limit_usd),
     }))
     await adminAPI.users.updatePlatformQuotas(props.user.id, payload)
     appStore.showSuccess(t('admin.users.platformQuota.updateSuccess'))
@@ -287,14 +286,6 @@ async function onSave() {
   } finally {
     submitting.value = false
   }
-}
-
-// 仅在合法输入下返回数字：null/undefined/NaN/±Inf/负数 → null（视为"无限额"）。
-// 调用方在保存前拦截非法数值（见 onSave）。
-function normalizeLimit(v: number | null | undefined): number | null {
-  if (v === null || v === undefined) return null
-  if (typeof v === 'number' && Number.isFinite(v) && v >= 0) return v
-  return null
 }
 
 async function onReset(platform: PlatformQuotaPlatform, quotaWindow: PlatformQuotaWindow) {
