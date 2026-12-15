@@ -754,6 +754,42 @@ describe("admin SettingsView payment visible method controls", () => {
     wrapper.unmount();
   });
 
+  it.each(["7,25", "7.25", "0,01", "0", ""])("preserves the entered subscription exchange rate %s, including disabled", async (raw) => {
+    localeRef.value = "ru";
+    const wrapper = mountView();
+    await flushPromises();
+    await openPaymentTab(wrapper);
+    const input = wrapper.findAll("input").find((el) =>
+      el.element.previousElementSibling?.textContent?.trim() === "admin.settings.payment.subscriptionUsdToCnyRate")!;
+    await input.setValue("");
+    for (let i = 1; i <= raw.length; i++) {
+      await input.setValue(raw.slice(0, i));
+      expect(input.element.value).toBe(raw.slice(0, i));
+    }
+    await wrapper.get("form").trigger("submit.prevent");
+    await flushPromises();
+    expect(updateSettings.mock.calls[0][0].payment_subscription_usd_to_cny_rate).toBe(Number(raw.replace(",", ".")));
+    expect(updateSettings.mock.calls[0][0].payment_balance_recharge_multiplier).toBe(1);
+    wrapper.unmount();
+  });
+
+  it("blocks malformed subscription exchange rates instead of disabling conversion", async () => {
+    localeRef.value = "ru";
+    const wrapper = mountView();
+    await flushPromises();
+    await openPaymentTab(wrapper);
+    const input = wrapper.findAll("input").find((el) =>
+      el.element.previousElementSibling?.textContent?.trim() === "admin.settings.payment.subscriptionUsdToCnyRate")!;
+    for (const raw of ["-1", "7,2.5", "1e2", "7,", "7.256", " "]) {
+      await input.setValue(raw);
+      await wrapper.get("form").trigger("submit.prevent");
+      await flushPromises();
+      expect(updateSettings).not.toHaveBeenCalled();
+      expect(showError).toHaveBeenCalledWith("admin.settings.payment.subscriptionUsdToCnyRateInvalid");
+    }
+    wrapper.unmount();
+  });
+
   it("blocks invalid decimal multipliers without falling back to one", async () => {
     const wrapper = mountView();
     await flushPromises();

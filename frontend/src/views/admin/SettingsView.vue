@@ -7983,20 +7983,14 @@
                     </p>
                   </div>
                   <div>
-                    <label class="input-label">{{
+                    <label for="payment-subscription-conversion-rate" class="input-label">{{
                       t("admin.settings.payment.subscriptionUsdToCnyRate")
                     }}</label>
                     <input
-                      :value="form.payment_subscription_usd_to_cny_rate || ''"
-                      @input="
-                        form.payment_subscription_usd_to_cny_rate =
-                          parseFloat(
-                            ($event.target as HTMLInputElement).value,
-                          ) || 0
-                      "
-                      type="number"
-                      step="0.01"
-                      min="0"
+                      id="payment-subscription-conversion-rate"
+                      v-model="form.payment_subscription_usd_to_cny_rate"
+                      type="text"
+                      inputmode="decimal"
                       class="input"
                       :placeholder="
                         t(
@@ -9592,8 +9586,10 @@ type SettingsForm = Omit<
   | "wechat_connect_mobile_enabled"
   | "openai_oauth_scheduling_rate_multiplier"
   | "payment_balance_recharge_multiplier"
+  | "payment_subscription_usd_to_cny_rate"
 > & {
   payment_balance_recharge_multiplier: number | string;
+  payment_subscription_usd_to_cny_rate: number | string;
   /** Form always binds a concrete boolean (SystemSettings marks this optional). */
   channel_monitor_hide_throughput: boolean;
   channel_monitor_show_quota: boolean;
@@ -11208,6 +11204,14 @@ async function saveSettings() {
     appStore.showError(t("admin.settings.payment.balanceRechargeMultiplierInvalid"));
     return;
   }
+  // An empty string or zero explicitly disables conversion. Preserve numeric
+  // values received from the API; edited text keeps the form's 0.01 step.
+  const rateInput = form.payment_subscription_usd_to_cny_rate;
+  const subscriptionRate = rateInput === "" ? 0 : parseDecimalAmount(rateInput);
+  if (subscriptionRate === null) {
+    appStore.showError(t("admin.settings.payment.subscriptionUsdToCnyRateInvalid"));
+    return;
+  }
   saving.value = true;
   try {
     const normalizedTableDefaultPageSize = Math.floor(
@@ -11592,8 +11596,7 @@ async function saveSettings() {
         Number(form.payment_order_timeout_minutes) || 0,
       payment_balance_disabled: form.payment_balance_disabled,
       payment_balance_recharge_multiplier: multiplier,
-      payment_subscription_usd_to_cny_rate:
-        Number(form.payment_subscription_usd_to_cny_rate) || 0,
+      payment_subscription_usd_to_cny_rate: subscriptionRate,
       payment_recharge_fee_rate: Number(form.payment_recharge_fee_rate) || 0,
       payment_recharge_bonus_tiers: sanitizeRechargeBonusTiersForSubmit(
         form.payment_recharge_bonus_tiers,
