@@ -103,7 +103,7 @@
                   <span :class="bonusQuote.percent > 0 ? 'font-semibold text-gray-900 dark:text-white' : 'text-gray-900 dark:text-white'">{{ formatPaymentAmount(creditedAmount, 'USD', localeCode) }}</span>
                 </div>
                 <p v-if="balanceRechargeMultiplier !== 1" class="border-t border-gray-200 pt-2 text-xs text-gray-500 dark:border-dark-600 dark:text-gray-400">
-                  {{ t('payment.rechargeRatePreview', { currency: selectedCurrency, usd: formatBalanceRechargeMultiplier(balanceRechargeMultiplier) }) }}
+                  {{ t('payment.rechargeRatePreview', { currency: selectedCurrency, usd: rechargeRateText }) }}
                 </p>
               </div>
             </div>
@@ -625,6 +625,11 @@ const localeCode = computed(() => {
     return String((raw as { value?: string }).value || '')
   }
   return undefined
+})
+
+const rechargeRateText = computed(() => {
+  const rate = formatBalanceRechargeMultiplier(balanceRechargeMultiplier.value)
+  return localeCode.value === 'ru' ? rate.replace('.', ',') : rate
 })
 
 function currencyFractionDigits(currency: string): number {
