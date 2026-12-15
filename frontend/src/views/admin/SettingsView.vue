@@ -8150,26 +8150,28 @@
                         class="w-32"
                         :disabled="!form.payment_cancel_rate_limit_enabled"
                       />
-                      <label for="cancel-maximum" class="w-full sm:w-auto"
-                        :class="[
-                          'text-sm whitespace-nowrap',
-                          form.payment_cancel_rate_limit_enabled
-                            ? 'text-gray-700 dark:text-gray-300'
-                            : 'text-gray-400 dark:text-gray-600',
-                        ]"
-                        >{{
-                          t("admin.settings.payment.cancelRateLimitMax")
-                        }}</label
-                      >
-                      <input
-                        id="cancel-maximum"
-                        v-model.number="form.payment_cancel_rate_limit_max"
-                        type="number"
-                        min="1"
-                        required
-                        class="input w-20 px-2 text-center"
-                        :disabled="!form.payment_cancel_rate_limit_enabled"
-                      />
+                      <div class="flex max-w-full flex-wrap items-center gap-2">
+                        <label for="cancel-maximum" class="w-full sm:w-auto"
+                          :class="[
+                            'text-sm [overflow-wrap:anywhere]',
+                            form.payment_cancel_rate_limit_enabled
+                              ? 'text-gray-700 dark:text-gray-300'
+                              : 'text-gray-400 dark:text-gray-600',
+                          ]"
+                          >{{
+                            t("admin.settings.payment.cancelRateLimitMax")
+                          }}</label
+                        >
+                        <input
+                          id="cancel-maximum"
+                          v-model.number="form.payment_cancel_rate_limit_max"
+                          type="number"
+                          min="1"
+                          required
+                          class="input w-20 px-2 text-center"
+                          :disabled="!form.payment_cancel_rate_limit_enabled"
+                        />
+                      </div>
                     </div>
                   </div>
                   <div>
