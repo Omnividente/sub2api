@@ -174,7 +174,7 @@ export default {
     "batchImage": "Пакетная генерация изображений",
     "usage": "История запросов",
     "redeem": "Активация кода",
-    "affiliate": "Партнёрские вознаграждения",
+    "affiliate": "Вознаграждения",
     "affiliateManagement": "Партнёрские вознаграждения",
     "affiliateInviteRecords": "Записи приглашений",
     "affiliateRebateRecords": "Записи вознаграждений",

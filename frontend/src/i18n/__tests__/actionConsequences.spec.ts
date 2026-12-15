@@ -40,6 +40,13 @@ describe('Russian action consequences', () => {
     expect(text('admin.ops.settings.recipientsHint')).toMatch(/пуст.*отключится/)
   })
 
+  it('directs a sender to refresh the count instead of sending another invitation', () => {
+    const confirmation = text('admin.accounts.openaiReferral.refreshFailed')
+    expect(confirmation).toMatch(/отправлено.*Обновить.*повторно.*не нужно/i)
+    expect(text('admin.accounts.openaiReferral.queryHint')).toContain('сколько приглашений осталось')
+    expect(text('admin.accounts.openaiReferral.cacheFailed')).toContain(text('common.refresh'))
+  })
+
   it('explains which selections and filters do not restrict the global delete action', () => {
     expect(text('admin.redeem.deleteAllUnusedConfirm')).toMatch(/всех типов.*поиск.*не учитываются.*нельзя/i)
     expect(text('admin.redeem.deleteAll')).not.toMatch(/все/i)

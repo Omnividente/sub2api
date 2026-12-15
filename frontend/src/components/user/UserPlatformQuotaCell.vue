@@ -7,9 +7,9 @@
     <div
       v-for="row in configured"
       :key="row.platform"
-      class="flex items-center gap-2 whitespace-nowrap"
+      class="flex min-w-0 flex-col items-start gap-x-2 gap-y-0.5 [overflow-wrap:anywhere] md:flex-row md:items-center md:whitespace-nowrap"
     >
-      <span class="w-20 shrink-0 font-mono text-gray-700 dark:text-gray-300">{{ row.platform }}</span>
+      <span class="max-w-full shrink-0 font-mono md:w-20 text-gray-700 dark:text-gray-300">{{ row.platform }}</span>
       <span class="text-gray-500 dark:text-gray-400">
         {{ t('admin.users.platformQuota.windowDaily') }}
         <span class="text-gray-900 dark:text-white">{{ fmtUsd(row.daily_usage_usd) }}/{{ fmtLimit(row.daily_limit_usd) }}</span>

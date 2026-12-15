@@ -15,6 +15,9 @@
       <p class="text-sm text-gray-600 dark:text-gray-400">
         {{ t('admin.users.platformQuota.subtitle', { email: user.email }) }}
       </p>
+      <p v-if="!loading" class="text-xs text-gray-500 dark:text-gray-400">
+        {{ t('admin.users.platformQuota.hint') }}
+      </p>
       <div v-if="loading" class="py-10 text-center text-gray-500">{{ t('common.loading') }}</div>
       <div v-else class="overflow-x-auto">
         <table class="min-w-full text-sm">
@@ -23,8 +26,8 @@
               <th class="px-3 py-2 text-left font-medium">{{ t('admin.users.platformQuota.columns.platform') }}</th>
               <th class="px-3 py-2 text-left font-medium">{{ t('admin.users.platformQuota.columns.daily') }}</th>
               <th class="px-3 py-2 text-left font-medium">{{ t('admin.users.platformQuota.columns.weekly') }}</th>
-              <th class="px-3 py-2 text-left font-medium">{{ t('admin.users.platformQuota.columns.monthly') }}</th>
-              <th class="px-3 py-2 text-left font-medium">{{ t('admin.users.platformQuota.columns.usage') }}</th>
+              <th class="min-w-[11rem] px-3 py-2 text-left font-medium">{{ t('admin.users.platformQuota.columns.monthly') }}</th>
+              <th class="min-w-[11rem] px-3 py-2 text-left font-medium">{{ t('admin.users.platformQuota.columns.usage') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -38,7 +41,7 @@
                     type="number"
                     min="0"
                     step="0.01"
-                    class="input w-24"
+                    class="input w-28 px-2"
                     :placeholder="t('admin.users.platformQuota.placeholder')"
                   />
                   <button
@@ -59,7 +62,7 @@
                     type="number"
                     min="0"
                     step="0.01"
-                    class="input w-24"
+                    class="input w-28 px-2"
                     :placeholder="t('admin.users.platformQuota.placeholder')"
                   />
                   <button
@@ -80,7 +83,7 @@
                     type="number"
                     min="0"
                     step="0.01"
-                    class="input w-24"
+                    class="input w-28 px-2"
                     :placeholder="t('admin.users.platformQuota.placeholder')"
                   />
                   <button
@@ -99,16 +102,13 @@
             </tr>
           </tbody>
         </table>
-        <p class="mt-3 text-xs text-gray-500">{{ t('admin.users.platformQuota.hint') }}</p>
-        <div class="mt-3">
-          <button type="button" class="btn btn-secondary text-sm" @click="onClearAll">
-            {{ t('admin.users.platformQuota.clearAll') }}
-          </button>
-        </div>
       </div>
+      <button v-if="!loading" type="button" class="btn btn-secondary text-sm" @click="onClearAll">
+        {{ t('admin.users.platformQuota.clearAll') }}
+      </button>
     </div>
     <template #footer>
-      <div class="flex justify-end gap-3">
+      <div class="flex flex-wrap justify-end gap-3">
         <button type="button" class="btn btn-secondary" @click="$emit('close')">
           {{ t('admin.users.platformQuota.cancel') }}
         </button>
