@@ -8091,11 +8091,11 @@
                       class="w-40"
                     />
                   </div>
-                  <div>
+                  <div class="min-w-0 max-w-full">
                     <label class="input-label">{{
                       t("admin.settings.payment.cancelRateLimit")
                     }}</label>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         :class="[
@@ -8121,10 +8121,10 @@
                       <Select
                         v-model="form.payment_cancel_rate_limit_window_mode"
                         :options="cancelRateLimitModeOptions"
-                        class="w-24"
+                        class="w-48 max-w-full"
                         :disabled="!form.payment_cancel_rate_limit_enabled"
                       />
-                      <label for="cancel-period"
+                      <label for="cancel-period" class="w-full sm:w-auto"
                         :class="[
                           'text-sm whitespace-nowrap',
                           form.payment_cancel_rate_limit_enabled
@@ -8141,7 +8141,7 @@
                         type="number"
                         min="1"
                         required
-                        class="input w-14 text-center"
+                        class="input w-20 px-2 text-center"
                         :disabled="!form.payment_cancel_rate_limit_enabled"
                       />
                       <Select
@@ -8150,7 +8150,7 @@
                         class="w-32"
                         :disabled="!form.payment_cancel_rate_limit_enabled"
                       />
-                      <label for="cancel-maximum"
+                      <label for="cancel-maximum" class="w-full sm:w-auto"
                         :class="[
                           'text-sm whitespace-nowrap',
                           form.payment_cancel_rate_limit_enabled
@@ -8167,7 +8167,7 @@
                         type="number"
                         min="1"
                         required
-                        class="input w-14 text-center"
+                        class="input w-20 px-2 text-center"
                         :disabled="!form.payment_cancel_rate_limit_enabled"
                       />
                     </div>
