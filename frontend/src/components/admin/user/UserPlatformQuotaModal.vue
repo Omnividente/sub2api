@@ -34,6 +34,7 @@
                 <div class="flex items-center gap-1">
                   <input
                     v-model.number="row.daily_limit_usd"
+                    :aria-label="t('admin.users.platformQuota.limitLabel', { platform: row.platform, window: t('admin.users.platformQuota.windowDaily') })"
                     type="number"
                     min="0"
                     step="0.01"
@@ -46,6 +47,7 @@
                     :disabled="!!resetting[`${row.platform}.daily`] || !savedConfigured.has(row.platform)"
                     :title="t(savedConfigured.has(row.platform) ? 'admin.users.platformQuota.reset.button' : 'admin.users.platformQuota.reset.unavailable')"
                     @click="onReset(row.platform, 'daily')"
+                    :aria-label="t('admin.users.platformQuota.reset.label', { platform: row.platform, window: t('admin.users.platformQuota.windowDaily') })"
                   >↻</button>
                 </div>
               </td>
@@ -53,6 +55,7 @@
                 <div class="flex items-center gap-1">
                   <input
                     v-model.number="row.weekly_limit_usd"
+                    :aria-label="t('admin.users.platformQuota.limitLabel', { platform: row.platform, window: t('admin.users.platformQuota.windowWeekly') })"
                     type="number"
                     min="0"
                     step="0.01"
@@ -65,6 +68,7 @@
                     :disabled="!!resetting[`${row.platform}.weekly`] || !savedConfigured.has(row.platform)"
                     :title="t(savedConfigured.has(row.platform) ? 'admin.users.platformQuota.reset.button' : 'admin.users.platformQuota.reset.unavailable')"
                     @click="onReset(row.platform, 'weekly')"
+                    :aria-label="t('admin.users.platformQuota.reset.label', { platform: row.platform, window: t('admin.users.platformQuota.windowWeekly') })"
                   >↻</button>
                 </div>
               </td>
@@ -72,6 +76,7 @@
                 <div class="flex items-center gap-1">
                   <input
                     v-model.number="row.monthly_limit_usd"
+                    :aria-label="t('admin.users.platformQuota.limitLabel', { platform: row.platform, window: t('admin.users.platformQuota.windowMonthly') })"
                     type="number"
                     min="0"
                     step="0.01"
@@ -84,6 +89,7 @@
                     :disabled="!!resetting[`${row.platform}.monthly`] || !savedConfigured.has(row.platform)"
                     :title="t(savedConfigured.has(row.platform) ? 'admin.users.platformQuota.reset.button' : 'admin.users.platformQuota.reset.unavailable')"
                     @click="onReset(row.platform, 'monthly')"
+                    :aria-label="t('admin.users.platformQuota.reset.label', { platform: row.platform, window: t('admin.users.platformQuota.windowMonthly') })"
                   >↻</button>
                 </div>
               </td>
@@ -122,6 +128,7 @@ import { adminAPI } from '@/api/admin'
 import { platformQuotaPlatforms } from '@/api/admin/users'
 import type { AdminUser, PlatformQuotaItem, PlatformQuotaPlatform, PlatformQuotaWindow } from '@/types'
 import BaseDialog from '@/components/common/BaseDialog.vue'
+import { formatPlatformQuota } from '@/utils/format'
 
 const props = defineProps<{ show: boolean; user: AdminUser | null }>()
 const emit = defineEmits(['close', 'success'])
@@ -210,7 +217,7 @@ function normalize(items: PlatformQuotaItem[]): QuotaRow[] {
 
 function formatUsage(n: number): string {
   if (n == null || Number.isNaN(n)) return '-'
-  return n.toFixed(2)
+  return formatPlatformQuota(n)
 }
 
 async function load() {

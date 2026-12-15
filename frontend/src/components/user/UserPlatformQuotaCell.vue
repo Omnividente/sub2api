@@ -29,6 +29,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { formatPlatformQuota } from '@/utils/format'
 import type { PlatformQuotaItem } from '@/api/admin/users'
 import { listPlatformIds } from '@/constants/platformCatalog'
 
@@ -55,10 +56,10 @@ const configured = computed(() => {
     .sort((a, b) => platformRank(a.platform) - platformRank(b.platform))
 })
 
-// 去尾零、最多 2 位小数：100→"100"，90.5→"90.5"，0.42→"0.42"
+// Strip trailing zeros; keep sub-cent usage visible in Russian.
 function fmtUsd(n: number): string {
   if (n == null || Number.isNaN(n)) return '0'
-  return String(Math.round(n * 100) / 100)
+  return formatPlatformQuota(n, true)
 }
 function fmtLimit(n: number | null): string {
   return n == null ? '—' : fmtUsd(n)
