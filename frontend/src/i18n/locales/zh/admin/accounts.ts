@@ -283,6 +283,8 @@ export default {
           stickyExemptOver: 'RPM 限制 (粘性豁免) - 超限，仅粘性会话'
         },
         quota: {
+          day: 'D',
+          week: 'W',
           exceeded: '配额已用完，账号暂停调度',
           normal: '配额正常'
         },
@@ -549,6 +551,7 @@ export default {
       usageWindow: {
         windowHours: '{count} 小时',
         windowDays: '{count} 天',
+        windowTotal: '总计',
         statsTitle: '5小时窗口用量统计',
         statsTitleDaily: '每日用量统计',
         geminiProDaily: 'Pro',
@@ -589,7 +592,7 @@ export default {
         quotaRefreshFailedUnknown: '刷新失败，当前额度未知。',
         quotaObservedAt: '额度采样时间：',
         quotaObservationUnknown: '未知（历史缓存）',
-        estimatedTotalCost: '预计总费用 ${cost}',
+        estimatedTotalCost: '预计总费用 {cost}',
         estimatedTotalCostTooltip: '根据当前窗口费用和使用率估算达到 100% 使用率时的总费用'
       },
       openaiReferral: {

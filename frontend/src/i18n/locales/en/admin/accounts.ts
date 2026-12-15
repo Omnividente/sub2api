@@ -439,6 +439,8 @@ export default {
           stickyExemptOver: 'RPM limit (Sticky Exempt) - Over limit, sticky only'
         },
         quota: {
+          day: 'D',
+          week: 'W',
           exceeded: 'Quota exceeded, account paused',
           normal: 'Quota normal'
         },
@@ -1789,6 +1791,7 @@ export default {
       usageWindow: {
         windowHours: '{count}h',
         windowDays: '{count}d',
+        windowTotal: 'total',
         statsTitle: '5-Hour Window Usage Statistics',
         statsTitleDaily: 'Daily Usage Statistics',
         geminiProDaily: 'Pro',
@@ -1829,7 +1832,7 @@ export default {
         quotaRefreshFailedUnknown: 'Refresh failed. Current quota is unknown.',
         quotaObservedAt: 'Quota observed: ',
         quotaObservationUnknown: 'Unknown (cached)',
-        estimatedTotalCost: 'Est. total ${cost}',
+        estimatedTotalCost: 'Est. total {cost}',
         estimatedTotalCostTooltip: 'Estimated total cost at 100% utilization, based on current window cost and utilization'
       },
       openaiReferral: {

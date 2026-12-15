@@ -107,7 +107,8 @@ export default {
     "status": {
       "active": "Активна",
       "expired": "Истекла",
-      "revoked": "Отозвана"
+      "revoked": "Отозвана",
+      "suspended": "Приостановлена"
     },
     "usage": "Расход квоты",
     "expires": "Истекает",
