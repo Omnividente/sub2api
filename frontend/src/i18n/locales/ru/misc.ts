@@ -228,7 +228,7 @@ export default {
       },
       "keyGroup": {
         "title": "🎯 2. Выберите группу",
-        "description": "<div style=\"line-height: 1.7;\"><p style=\"margin-bottom: 12px;\">Выберите группу, которую вы только что настроили.</p><div style=\"padding: 8px 12px; background: #eff6ff; border-left: 3px solid #3b82f6; border-radius: 4px; font-size: 13px; margin-bottom: 12px;\"><b>📌 Группа определяет:</b><ul style=\"margin: 8px 0 0 16px;\"><li>Какие аккаунты может использовать этот ключ</li><li>Какой коэффициент биллинга применяется</li><li>Является ли ключ эксклюзивным</li></ul></div><p style=\"padding: 8px 12px; background: #f0fdf4; border-left: 3px solid #10b981; border-radius: 4px; font-size: 13px;\"><b>💡 Совет:</b> выберите тестовую группу, которую вы только что создали</p></div>",
+        "description": "<p>Выберите для нового API-ключа тестовую группу, которую вы создали ранее. От группы зависят доступные аккаунты провайдеров и тарифы.</p><p style=\"margin-top: 12px;\">Доступ к эксклюзивной группе администратор назначает пользователям вручную.</p>",
         "nextBtn": "Далее"
       },
       "keySubmit": {
@@ -258,7 +258,7 @@ export default {
       },
       "keyGroup": {
         "title": "🎯 Выбор группы",
-        "description": "<div style=\"line-height: 1.7;\"><p style=\"margin-bottom: 12px;\">Выберите сервисную группу, назначенную администратором.</p><p style=\"padding: 8px 12px; background: #eff6ff; border-left: 3px solid #3b82f6; border-radius: 4px; font-size: 13px;\"><b>📌 Информация о группе:</b><br/>Разные группы могут иметь разное качество обслуживания и тарифы биллинга; выбирайте в соответствии с вашими потребностями.</p></div>",
+        "description": "<p>Выберите одну из доступных вам групп. От группы зависят доступные модели и тарифы.</p><p style=\"margin-top: 12px;\">Для группы с оплатой по подписке нужна действующая подписка.</p>",
         "nextBtn": "Далее"
       },
       "keySubmit": {
