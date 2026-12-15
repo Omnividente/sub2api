@@ -1326,7 +1326,7 @@ export default {
       "userSearchPlaceholder": "Поиск по email пользователя",
       "userSearchEmpty": "Подходящие пользователи не найдены",
       "userDeleted": "(удалён)",
-      "userIdFallback": "Пользователь #{id}",
+      "userIdFallback": "Пользователь №\u00a0{id}",
       "removeUser": "Убрать пользователя из правила",
       "errorMessage": "Сообщение об ошибке",
       "errorMessagePlaceholder": "Пользовательское сообщение об ошибке при блокировке",
