@@ -613,10 +613,16 @@
         </div>
         <div v-if="batchAssignResult" class="space-y-2 text-sm" role="status" data-test="batch-assign-result">
           <p>{{ t('admin.subscriptions.batchAssign.result', { success: batchAssignResult.success_count, failed: batchAssignResult.failed_count }) }}</p>
-          <ul v-if="batchAssignResult.errors.length" class="max-h-40 space-y-1 overflow-y-auto text-red-600 dark:text-red-400">
-            <li v-for="(error, index) in batchAssignResult.errors" :key="index">{{ error }}</li>
-          </ul>
-          <p v-if="batchAssignResult.failed_count > 0" class="input-hint">{{ t('admin.subscriptions.batchAssign.retryHint') }}</p>
+          <template v-if="batchAssignResult.failed_count > 0">
+            <p class="input-hint">{{ t('admin.subscriptions.batchAssign.retryHint') }}</p>
+            <p class="input-hint">{{ t('admin.subscriptions.batchAssign.existingHint') }}</p>
+          </template>
+          <div v-if="batchAssignResult.errors.length">
+            <p class="font-medium">{{ t('admin.subscriptions.batchAssign.serverDetails') }}</p>
+            <ul class="max-h-40 space-y-1 overflow-y-auto text-red-600 [overflow-wrap:anywhere] dark:text-red-400">
+              <li v-for="(error, index) in batchAssignResult.errors" :key="index">{{ error }}</li>
+            </ul>
+          </div>
         </div>
       </form>
       <template #footer>
