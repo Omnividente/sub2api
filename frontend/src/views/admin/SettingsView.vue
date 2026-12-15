@@ -4452,9 +4452,9 @@
                   <div
                     v-for="(row, i) in codexFingerprintRows"
                     :key="`codex-fp-${i}`"
-                    class="mb-2 flex items-center gap-2"
+                    class="mb-2 flex flex-wrap items-center gap-2"
                   >
-                    <select v-model="row.type" class="input w-32 text-sm">
+                    <select v-model="row.type" class="input w-full text-sm sm:w-48">
                       <option value="header_exact">{{ t("admin.settings.gatewayForwarding.codexFpTypeHeaderExact") }}</option>
                       <option value="header_prefix">{{ t("admin.settings.gatewayForwarding.codexFpTypeHeaderPrefix") }}</option>
                       <option value="body_path">{{ t("admin.settings.gatewayForwarding.codexFpTypeBodyPath") }}</option>
@@ -4462,7 +4462,7 @@
                     <input
                       v-model="row.match"
                       type="text"
-                      class="input flex-1 font-mono text-sm"
+                      class="input min-w-[min(100%,10rem)] flex-1 font-mono text-sm"
                       :placeholder="t('admin.settings.gatewayForwarding.codexFpMatchPlaceholder')"
                     />
                     <label class="flex shrink-0 items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
