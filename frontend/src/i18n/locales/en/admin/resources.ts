@@ -302,6 +302,7 @@ export default {
       generateCodesTitle: 'Generate Redeem Codes',
       generatedSuccessfully: 'Generated Successfully',
       codesCreated: '{count} redeem code(s) created',
+      invalidBalanceAmount: 'Enter at least USD 0.01 with up to two decimal places.',
       codeType: 'Code Type',
       amount: 'Amount ($)',
       value: 'Value',

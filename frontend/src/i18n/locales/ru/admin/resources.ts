@@ -290,6 +290,7 @@ export default {
     "generateCodesTitle": "Создание кодов активации",
     "generatedSuccessfully": "Успешно создано",
     "codesCreated": "Создан {count} код активации | Создано {count} кода активации | Создано {count} кодов активации",
+    "invalidBalanceAmount": "Введите сумму не меньше 0,01 доллара. После запятой или точки укажите не больше двух цифр.",
     "codeType": "Тип кода",
     "amount": "Сумма ($)",
     "value": "Значение",

@@ -306,6 +306,7 @@ export default {
       generateCodesTitle: '生成兑换码',
       generatedSuccessfully: '生成成功',
       codesCreated: '已创建 {count} 个兑换码',
+      invalidBalanceAmount: '金额不得低于 0.01 美元，最多保留两位小数。',
       codeType: '类型',
       amount: '金额 ($)',
       value: '面值',
