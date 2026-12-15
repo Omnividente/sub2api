@@ -1362,6 +1362,7 @@ export default {
       priority: '优先级',
       priorityHint: '优先级越小的账号优先使用',
       billingRateMultiplier: '账号计费倍率',
+      billingRateMultiplierInvalid: '请输入非负的计费倍率，最多保留 3 位小数。',
       billingRateMultiplierHint: '0 表示不计费，仅影响账号计费',
       expiresAt: '过期时间',
       expiresAtHint: '留空表示不过期',

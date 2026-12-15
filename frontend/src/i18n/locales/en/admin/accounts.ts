@@ -1246,6 +1246,7 @@ export default {
       priority: 'Priority',
       priorityHint: 'Lower value accounts are used first',
       billingRateMultiplier: 'Billing Rate Multiplier',
+      billingRateMultiplierInvalid: 'Enter a nonnegative billing rate multiplier with up to 3 decimal places.',
       billingRateMultiplierHint: '0 = free, affects account billing only',
       expiresAt: 'Expires At',
       expiresAtHint: 'Leave empty for no expiration',
