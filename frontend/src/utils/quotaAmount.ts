@@ -2,7 +2,7 @@ import { getLocale } from '@/i18n'
 import { formatCurrency } from '@/utils/format'
 
 /** Keep nonzero sub-cent usage distinguishable from a zero balance. */
-export function formatAccountBadgeCost(amount: number): string {
+export function formatQuotaAmount(amount: number): string {
   if (getLocale() !== 'ru') return `$${amount.toFixed(2)}`
   const abs = Math.abs(amount)
   return formatCurrency(amount, 'USD', {

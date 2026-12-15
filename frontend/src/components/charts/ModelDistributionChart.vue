@@ -67,10 +67,10 @@
             {{ t('admin.dashboard.metricActualCost') }}
           </button>
         </div>
-        <div v-if="enableRankingView" class="inline-flex rounded-lg bg-gray-100 p-1 dark:bg-dark-800">
+        <div v-if="enableRankingView" class="inline-flex max-w-full flex-wrap rounded-lg bg-gray-100 p-1 [overflow-wrap:anywhere] dark:bg-dark-800">
           <button
             type="button"
-            class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+            class="rounded-md px-1 py-1 text-xs font-medium transition-colors sm:px-2.5"
             :class="
               activeView === 'model_distribution'
                 ? 'bg-white text-gray-900 shadow-sm dark:bg-dark-700 dark:text-white'
@@ -82,7 +82,7 @@
           </button>
           <button
             type="button"
-            class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+            class="rounded-md px-1 py-1 text-xs font-medium transition-colors sm:px-2.5"
             :class="
               activeView === 'spending_ranking'
                 ? 'bg-white text-gray-900 shadow-sm dark:bg-dark-700 dark:text-white'

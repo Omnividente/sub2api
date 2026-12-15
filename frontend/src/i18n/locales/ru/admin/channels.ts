@@ -746,9 +746,9 @@ export default {
     "allStatus": "Все статусы",
     "allGroups": "Все группы",
     "allPlatforms": "Все платформы",
-    "daily": "Ежедневно",
-    "weekly": "Еженедельно",
-    "monthly": "Ежемесячно",
+    "daily": "За день",
+    "weekly": "За неделю",
+    "monthly": "За месяц",
     "noLimits": "Лимиты не настроены",
     "unlimited": "Без ограничений",
     "resetNow": "Скоро сброс",
@@ -773,7 +773,7 @@ export default {
     "columns": {
       "user": "Пользователь",
       "group": "Группа",
-      "usage": "Использование",
+      "usage": "Расход",
       "expires": "Истекает",
       "status": "Статус",
       "actions": "Действия"

@@ -254,7 +254,8 @@ import type { UserSubscription } from '@/types'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import Icon from '@/components/icons/Icon.vue'
 import { formatRateValue } from '@/utils/formatters'
-import { formatCurrency, formatDateTimeToMinute } from '@/utils/format'
+import { formatDateTimeToMinute } from '@/utils/format'
+import { formatQuotaAmount } from '@/utils/quotaAmount'
 import { hasPeakRate, formatPeakRateWindow, serverTimezoneLabel } from '@/utils/peak-rate'
 import { platformBorderClass, platformBadgeClass, platformButtonClass, platformLabel } from '@/utils/platformColors'
 import {
@@ -274,7 +275,7 @@ function platformAccentDotClass(p: string): string {
   }
 }
 
-const { t, te, locale } = useI18n()
+const { t, te } = useI18n()
 const router = useRouter()
 const appStore = useAppStore()
 
@@ -306,16 +307,6 @@ async function loadSubscriptions() {
   } finally {
     loading.value = false
   }
-}
-
-function formatQuotaAmount(value: number): string {
-  if (locale.value !== 'ru') return '$' + value.toFixed(2)
-  const abs = Math.abs(value)
-  return formatCurrency(value, 'USD', {
-    fractionDigits: abs > 0 && abs < 0.01 ? 10 : 2,
-    minimumFractionDigits: 2,
-    locale: locale.value
-  })
 }
 
 function getProgressWidth(used: number | undefined, limit: number | null | undefined): string {

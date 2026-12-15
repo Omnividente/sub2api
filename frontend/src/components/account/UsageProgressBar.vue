@@ -66,7 +66,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useIntervalFn } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import type { WindowStats } from '@/types'
-import { formatAccountBadgeCost as formatBadgeCost } from './accountAmounts'
+import { formatQuotaAmount as formatBadgeCost } from '@/utils/quotaAmount'
 import { formatCompactNumber, formatPercent } from '@/utils/format'
 import { getLocale } from '@/i18n'
 
