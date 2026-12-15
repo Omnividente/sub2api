@@ -961,7 +961,7 @@ export default {
         bulkDisableHint: 'Saving will disable header override and clear existing configuration on the selected accounts.',
         bulkReplaceHint: 'Saving will replace the existing header override configuration on all selected accounts with the rows below.',
         bulkEmptyRows: 'Add at least one header row before saving, or turn the toggle off to clear existing configuration.',
-        invalidName: 'Invalid header name (only letters, digits and {symbols} are allowed)',
+        invalidName: "Use a header name of up to 200 characters. Only ASCII letters, digits and !#$%&'*+-.^_`{'|'}~ are allowed.",
         blockedName: 'This header cannot be overridden (auth and connection-control headers are managed by the system)',
         duplicateName: 'Duplicate header name (matching is case-insensitive)',
         invalidValue: 'Invalid header value (control characters are not allowed; max length 8192)',

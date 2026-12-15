@@ -218,7 +218,7 @@ export default {
       },
       "createKey": {
         "title": "➕ Создать ключ",
-        "description": "<div style=\"line-height: 1.7;\"><p style=\"margin-bottom: 12px;\">Нажмите кнопку, чтобы создать первый API-ключ.</p><p style=\"padding: 8px 12px; background: #f0fdf4; border-left: 3px solid #10b981; border-radius: 4px; font-size: 13px;\"><b>💡 Совет:</b> скопируйте и сохраните сразу после создания — ключ показывается только один раз</p><p style=\"margin-top: 12px; color: #10b981; font-weight: 600;\">👉 Нажмите кнопку «Создать ключ»</p></div>"
+        "description": "<p>Нажмите «Создать API-ключ».</p><p style=\"margin-top: 12px;\">После создания ключ можно скопировать из списка API-ключей.</p>"
       },
       "keyName": {
         "title": "✏️ 1. Название ключа",
@@ -248,7 +248,7 @@ export default {
       },
       "createKey": {
         "title": "➕ Создание нового ключа",
-        "description": "<div style=\"line-height: 1.7;\"><p style=\"margin-bottom: 12px;\">Нажмите кнопку, чтобы создать свой первый API-ключ.</p><p style=\"padding: 8px 12px; background: #f0fdf4; border-left: 3px solid #10b981; border-radius: 4px; font-size: 13px;\"><b>💡 Совет:</b> Ключ показывается только один раз после создания — обязательно скопируйте и сохраните его</p><p style=\"margin-top: 12px; color: #10b981; font-weight: 600;\">👉 Нажмите «Создать ключ»</p></div>"
+        "description": "<p>Нажмите «Создать API-ключ».</p><p style=\"margin-top: 12px;\">После создания ключ можно скопировать из списка API-ключей.</p>"
       },
       "keyName": {
         "title": "✏️ Название ключа",
@@ -262,7 +262,7 @@ export default {
       },
       "keySubmit": {
         "title": "🎉 Завершение создания",
-        "description": "<div style=\"line-height: 1.7;\"><p style=\"margin-bottom: 12px;\">Нажмите, чтобы подтвердить и создать API-ключ.</p><div style=\"padding: 8px 12px; background: #fee2e2; border-left: 3px solid #ef4444; border-radius: 4px; font-size: 13px; margin-bottom: 12px;\"><b>⚠️ Важно:</b><ul style=\"margin: 8px 0 0 16px;\"><li>Сразу после создания скопируйте ключ (sk-xxx)</li><li>Ключ показывается только один раз; если он потерян, потребуется создать новый</li></ul></div><p style=\"padding: 8px 12px; background: #f0fdf4; border-left: 3px solid #10b981; border-radius: 4px; font-size: 13px;\"><b>🚀 Как использовать:</b><br/>Настройте ключ в любом OpenAI-совместимом клиенте (например, ChatBox, OpenCat и т. п.) и начинайте пользоваться!</p><p style=\"margin-top: 12px; color: #10b981; font-weight: 600;\">👉 Нажмите кнопку «Создать»</p></div>"
+        "description": "<p>Нажмите «Создать». Скопируйте ключ из списка API-ключей и укажите его в клиенте, совместимом с OpenAI.</p><p style=\"margin-top: 12px;\">Храните ключ в безопасном месте и не передавайте его другим людям.</p>"
       }
     }
   },
