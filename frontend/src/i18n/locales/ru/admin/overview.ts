@@ -719,7 +719,7 @@ export default {
     "failedToWithdraw": "Не удалось списать средства",
     "useDepositWithdrawButtons": "Для изменения баланса используйте кнопки пополнения и списания",
     "balanceHistory": "История операций",
-    "balanceHistoryTip": "Изменения баланса, лимита одновременных запросов и подписок",
+    "balanceHistoryTip": "История баланса, лимитов и подписок",
     "columnAlwaysVisible": "Этот столбец отображается всегда",
     "platformBreakdown": "Разбивка по платформам",
     "platformBreakdownEmpty": "Расходов по платформам пока нет",
