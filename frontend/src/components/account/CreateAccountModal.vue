@@ -3783,14 +3783,14 @@
         v-if="form.platform === 'openai' && form.type === 'oauth'"
         class="border-t border-gray-200 pt-4 dark:border-dark-600"
       >
-        <div class="flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <div class="min-w-0">
             <label class="input-label mb-0">{{ t('admin.accounts.openai.codexVideoReadBridge') }}</label>
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
               {{ t('admin.accounts.openai.codexVideoReadBridgeDesc') }}
             </p>
           </div>
-          <div class="w-52 flex-shrink-0">
+          <div class="w-full sm:w-64 sm:shrink-0">
             <Select
               v-model="codexVideoReadBridgeMode"
               data-testid="create-codex-video-read-bridge-select"
