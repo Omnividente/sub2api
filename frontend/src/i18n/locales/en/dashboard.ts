@@ -1045,9 +1045,11 @@ export default {
   pagination: {
     label: "Pagination",
     rangeSummary: "Showing {start} to {end} of {total} results",
+    rangeSummaryAtLeast: "Showing {start} to {end} of at least {total} results",
     results: 'results',
     page: 'Page',
     pageOf: 'Page {page} of {total}',
+    pageOfAtLeast: "Page {page} of at least {total}",
     previous: 'Previous',
     next: 'Next',
     perPage: 'Per page',

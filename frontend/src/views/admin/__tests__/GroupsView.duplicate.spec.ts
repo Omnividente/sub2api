@@ -97,6 +97,7 @@ const sourceGroup: AdminGroup = {
   image_price_1k: null,
   image_price_2k: null,
   image_price_4k: null,
+  image_price_8k: null,
   video_rate_independent: false,
   video_rate_multiplier: 1,
   video_price_480p: null,
@@ -410,7 +411,7 @@ describe('GroupsView duplicate action', () => {
       await wrapper.get('[data-testid="codex-manifest-dropdown"] button').trigger('click')
       expect(wrapper.get('[data-testid="codex-manifest-selected-tags"]').text()).toContain('Manifest account')
 
-      await wrapper.get('[aria-label="remove account 5"]').trigger('click')
+      await wrapper.get('[data-testid="codex-manifest-selected-tags"] [aria-label="admin.groups.codexModelsManifest.unpinAccount"]').trigger('click')
       expect(wrapper.find('[data-testid="codex-manifest-selected-tags"]').exists()).toBe(false)
       await wrapper.get('#edit-group-form').trigger('submit')
       expect(updateGroup).not.toHaveBeenCalled()
