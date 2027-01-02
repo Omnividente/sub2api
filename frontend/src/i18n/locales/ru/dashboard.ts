@@ -596,6 +596,9 @@ export default {
     "detailLoadError": "Не удалось загрузить детали канала",
     "detailTitle": "Детали канала",
     "closeDetail": "Закрыть",
+    "last24h": "За 24 часа",
+    "sortBy24h": "По доступности за 24 часа",
+    "defaultOrder": "Вернуть исходный порядок",
     "windowTab": {
       "7d": "7 дней",
       "15d": "15 дней",
